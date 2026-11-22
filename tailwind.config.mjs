@@ -1,6 +1,10 @@
 /**
  * PesaJamaa brand tokens live here — change these in ONE place.
- * PRIMARY is blue (#026DDE); teal (#18B49C) is the secondary accent from the logo.
+ * The brand has exactly two logo colours: mint teal (#93CBC6) and dark
+ * slate (#34495E). The palette uses those two directly:
+ *   - PRIMARY = the logo's dark slate (buttons/links; reads with white text)
+ *   - ACCENT  = the logo's mint (highlights, soft fills)
+ *   - NAVY    = a deeper slate for dark sections & footer
  */
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -8,26 +12,27 @@ export default {
   theme: {
     extend: {
       colors: {
-        // ---- Brand tokens ----
+        // ---- Brand tokens (the two logo colours) ----
         primary: {
-          DEFAULT: '#026DDE', // primary CTAs, links, key accents
-          hover: '#0159B8',
+          DEFAULT: '#34495E', // logo slate — primary CTAs, links, key accents
+          hover: '#2A3B4D',
         },
         accent: {
-          DEFAULT: '#18B49C', // teal from the logo: secondary highlights, success
-          hover: '#15B89C',   // button hover pair
+          DEFAULT: '#93CBC6', // logo mint — highlights, soft fills, tints
+          hover: '#7FBEB6',
         },
+        mint: '#93CBC6',       // exact logo mint
         leaf: {
-          DEFAULT: '#0B815E', // green header accent — deep enough for white CTA text
-          hover: '#087A58',
-          soft: '#E9F8F1',
-          ink: '#075E46',
+          DEFAULT: '#34495E', // slate — leaf-themed CTAs match the primary
+          hover: '#2A3B4D',
+          soft: '#E8F3F1',    // pale mint tint
+          ink: '#2A3B4D',
         },
-        navy: '#010B2A',       // dark sections / footer background
-        slate: '#18303C',      // logo's dark text colour; deep headings on tint
-        tint: '#EFF7FF',       // light blue section backgrounds / icon tiles
+        navy: '#26323F',       // deep slate — dark sections / footer background
+        slate: '#34495E',      // logo's dark slate; deep headings on tint
+        tint: '#EAF5F3',       // pale mint section backgrounds / icon tiles
         'gray-bg': '#F5F5F5',  // alternating section background
-        heading: '#212121',    // headings
+        heading: '#1E2A35',    // slate-tinted headings
         muted: '#6B7280',      // body / secondary text
       },
       fontFamily: {
@@ -41,8 +46,8 @@ export default {
         // Soft, layered shadows for cards.
         soft: '0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px rgba(16, 24, 40, 0.06)',
         lift: '0 10px 30px rgba(16, 24, 40, 0.12)',
-        glow: '0 10px 40px rgba(2, 109, 222, 0.18)',
-        leaf: '0 12px 28px rgba(11, 129, 94, 0.24)',
+        glow: '0 10px 40px rgba(52, 73, 94, 0.20)',
+        leaf: '0 12px 28px rgba(52, 73, 94, 0.22)',
       },
       maxWidth: {
         container: '1200px',
