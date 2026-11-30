@@ -5,12 +5,12 @@ export type PlatformStatistic = {
 };
 
 export const platformStats = {
-  status: 'awaiting-data' as const,
+  status: 'available' as const,
   asOf: null as string | null,
-  source: null as string | null,
+  source: 'PesaJamaa-provided platform totals' as string | null,
   items: [
-    { id: 'total-users', displayValue: '—', available: false },
-    { id: 'total-collected', displayValue: 'TZS —', available: false },
-    { id: 'trusted-groups', displayValue: '—', available: false },
+    { id: 'total-users', displayValue: '1000+', available: true },
+    { id: 'total-collected', displayValue: 'TZS 140.1M+', available: true },
+    { id: 'trusted-groups', displayValue: '30+', available: true },
   ] satisfies PlatformStatistic[],
 };

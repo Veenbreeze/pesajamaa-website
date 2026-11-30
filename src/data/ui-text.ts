@@ -37,8 +37,8 @@ export const uiText = {
   platformStatsEyebrow: { en: 'Platform at a glance', sw: 'Mfumo kwa muhtasari' },
   platformStatsTitle: { en: 'PesaJamaa by the numbers', sw: 'PesaJamaa kwa takwimu' },
   platformStatsSubtitle: {
-    en: 'Verified totals will appear here when the secure reporting feed is connected.',
-    sw: 'Jumla iliyothibitishwa itaonekana hapa muunganisho salama wa ripoti utakapounganishwa.',
+    en: 'A snapshot of the people, contributions and groups using PesaJamaa.',
+    sw: 'Muhtasari wa watu, michango na vikundi vinavyotumia PesaJamaa.',
   },
   totalUsers: { en: 'Total Users', sw: 'Jumla ya Watumiaji' },
   totalUsersDescription: {
