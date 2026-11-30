@@ -1,4 +1,6 @@
 ---
+import { uiText } from '../data/ui-text';
+
 const whatsappUrl = 'https://wa.me/255616524726';
 ---
 
@@ -6,12 +8,18 @@ const whatsappUrl = 'https://wa.me/255616524726';
   id="question-popup"
   data-question-popup
   class="fixed bottom-24 left-5 right-5 z-[60] hidden rounded-card border border-line bg-white p-5 shadow-panel sm:left-auto sm:right-5 sm:w-[22rem]"
-  aria-label="Quick question"
+  aria-label={uiText.quickQuestion.en}
+  data-i18n-aria
+  data-aria-en={uiText.quickQuestion.en}
+  data-aria-sw={uiText.quickQuestion.sw}
 >
   <button
     type="button"
     data-popup-close
-    aria-label="Close question prompt"
+    aria-label={uiText.closeQuestionPrompt.en}
+    data-i18n-aria
+    data-aria-en={uiText.closeQuestionPrompt.en}
+    data-aria-sw={uiText.closeQuestionPrompt.sw}
     class="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-btn text-muted transition-colors hover:bg-surface hover:text-ink"
   >
     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18" /></svg>

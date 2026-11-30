@@ -1,15 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { insights } from '../data/insights';
+import { uiText } from '../data/ui-text';
 ---
 
 <BaseLayout
-  title="Insights · PesaJamaa"
   description="Short, practical notes on pledge records, SMS follow-up and collection reports for community groups."
+  descriptionSw="Dokezo fupi za vitendo kuhusu kumbukumbu za ahadi, ufuatiliaji wa SMS na ripoti za makusanyo kwa vikundi vya jamii."
 >
   <section class="border-b border-line bg-surface">
     <div class="container-px py-12 lg:py-16">
-      <nav class="mb-6 text-xs font-semibold text-muted" aria-label="Breadcrumb">
+      <nav
+        class="mb-6 text-xs font-semibold text-muted"
+        aria-label={uiText.breadcrumb.en}
+        data-i18n-aria
+        data-aria-en={uiText.breadcrumb.en}
+        data-aria-sw={uiText.breadcrumb.sw}
+      >
         <ol class="flex flex-wrap items-center gap-2">
           <li><a href="/" class="text-primary hover:underline" data-i18n data-en="Home" data-sw="Mwanzo">Home</a></li>
           <li aria-hidden="true">/</li>

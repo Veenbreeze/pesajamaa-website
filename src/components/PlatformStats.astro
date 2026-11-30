@@ -1,0 +1,95 @@
+---
+import { platformStats, type PlatformStatistic } from '../data/platform-stats';
+import { uiText } from '../data/ui-text';
+
+const statCopy: Record<
+  PlatformStatistic['id'],
+  { label: { en: string; sw: string }; description: { en: string; sw: string }; icon: string }
+> = {
+  'total-users': {
+    label: uiText.totalUsers,
+    description: uiText.totalUsersDescription,
+    icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  },
+  'total-collected': {
+    label: uiText.totalCollected,
+    description: uiText.totalCollectedDescription,
+    icon: '<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 16.5Z"/><path d="M3 8h16M16 13h2"/>',
+  },
+  'trusted-groups': {
+    label: uiText.trustedGroups,
+    description: uiText.trustedGroupsDescription,
+    icon: '<path d="M4 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16"/><path d="M13 9h5a2 2 0 0 1 2 2v10M2 21h20M8 7h.01M8 11h.01M8 15h.01M17 13h.01M17 17h.01"/>',
+  },
+};
+---
+
+<section id="platform-stats" class="border-b border-line bg-white py-10 sm:py-12">
+  <div class="container-px">
+    <div class="mx-auto max-w-2xl text-center">
+      <p
+        class="eyebrow"
+        data-i18n
+        data-en={uiText.platformStatsEyebrow.en}
+        data-sw={uiText.platformStatsEyebrow.sw}
+      >{uiText.platformStatsEyebrow.en}</p>
+      <h2
+        class="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl"
+        data-i18n
+        data-en={uiText.platformStatsTitle.en}
+        data-sw={uiText.platformStatsTitle.sw}
+      >{uiText.platformStatsTitle.en}</h2>
+      <p
+        class="mt-3 text-sm leading-relaxed text-muted"
+        data-i18n
+        data-en={uiText.platformStatsSubtitle.en}
+        data-sw={uiText.platformStatsSubtitle.sw}
+      >{uiText.platformStatsSubtitle.en}</p>
+    </div>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {
+        platformStats.items.map((item) => (
+          <article class="card flex h-full flex-col p-6">
+            <div class="flex items-start justify-between gap-4">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-btn bg-accent-soft text-primary">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={statCopy[item.id].icon} />
+              </span>
+              {!item.available && (
+                <span
+                  class="rounded-full bg-surface px-3 py-1 text-[11px] font-semibold text-muted"
+                  data-i18n
+                  data-en={uiText.awaitingStats.en}
+                  data-sw={uiText.awaitingStats.sw}
+                >{uiText.awaitingStats.en}</span>
+              )}
+            </div>
+            <p
+              class="mt-5 text-3xl font-bold tracking-tight text-navy sm:text-4xl"
+              data-i18n-aria
+              data-aria-en={statCopy[item.id].label.en}
+              data-aria-sw={statCopy[item.id].label.sw}
+            >{item.displayValue}</p>
+            <h3
+              class="mt-2 text-base font-bold text-ink"
+              data-i18n
+              data-en={statCopy[item.id].label.en}
+              data-sw={statCopy[item.id].label.sw}
+            >{statCopy[item.id].label.en}</h3>
+            <p
+              class="mt-2 flex-1 text-sm leading-relaxed text-muted"
+              data-i18n
+              data-en={statCopy[item.id].description.en}
+              data-sw={statCopy[item.id].description.sw}
+            >{statCopy[item.id].description.en}</p>
+          </article>
+        ))
+      }
+    </div>
+    <p
+      class="mt-5 text-center text-[11px] text-muted"
+      data-i18n
+      data-en={uiText.statsFootnote.en}
+      data-sw={uiText.statsFootnote.sw}
+    >{uiText.statsFootnote.en}</p>
+  </div>
+</section>

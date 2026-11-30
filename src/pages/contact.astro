@@ -4,6 +4,6 @@ import InfoPage from '../components/InfoPage.astro';
 import { contactPage } from '../data/info-pages';
 ---
 
-<BaseLayout title="Contact · PesaJamaa" description={contactPage.intro}>
+<BaseLayout description={contactPage.intro} descriptionSw={contactPage.introSw}>
   <InfoPage page={contactPage} category="Company" categorySw="Kampuni" />
 </BaseLayout>

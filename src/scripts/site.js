@@ -1,4 +1,22 @@
 const storageKey = 'pesaJamaaLanguage';
+const brandTitle = 'PesaJamaa';
+
+const getStoredLanguage = () => {
+  try {
+    const saved = localStorage.getItem(storageKey);
+    return saved === 'sw' || saved === 'en' ? saved : 'en';
+  } catch {
+    return 'en';
+  }
+};
+
+const storeLanguage = (language) => {
+  try {
+    localStorage.setItem(storageKey, language);
+  } catch {
+    return;
+  }
+};
 
 const isSwahili = () => document.documentElement.lang === 'sw';
 
@@ -21,51 +39,65 @@ const setText = (element, value) => {
   element.textContent = value;
 };
 
+const setMenuToggleAria = (expanded) => {
+  const toggle = document.getElementById('menu-toggle');
+  if (!toggle) return;
+  const key = expanded ? 'close' : 'open';
+  const value = toggle.getAttribute(`data-aria-${key}-${isSwahili() ? 'sw' : 'en'}`);
+  if (value !== null) toggle.setAttribute('aria-label', value);
+};
+
 const applyLanguage = (language) => {
+  const suffix = language === 'sw' ? 'sw' : 'en';
+
   document.documentElement.lang = language;
+  document.title = brandTitle;
 
   document.querySelectorAll('[data-i18n]').forEach((element) => {
-    const value = element.getAttribute(language === 'sw' ? 'data-sw' : 'data-en');
+    const value = element.getAttribute(`data-${suffix}`);
     if (value !== null) setText(element, value);
   });
 
   document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
-    const value = element.getAttribute(language === 'sw' ? 'data-placeholder-sw' : 'data-placeholder-en');
+    const value = element.getAttribute(`data-placeholder-${suffix}`);
     if (value !== null) element.setAttribute('placeholder', value);
   });
 
-  document.querySelectorAll('[data-lang-toggle]').forEach((button) => {
-    const next = language === 'en' ? 'SW' : 'EN';
-    const ariaLabel = language === 'en' ? 'Badilisha lugha kuwa Kiswahili' : 'Switch language to English';
-    const textLabel = button.querySelector('[data-lang-label]');
-    if (textLabel) {
-      textLabel.textContent = next;
-    } else {
-      button.textContent = next;
-    }
-    button.setAttribute('aria-label', ariaLabel);
+  document.querySelectorAll('[data-i18n-aria]').forEach((element) => {
+    const value = element.getAttribute(`data-aria-${suffix}`);
+    if (value !== null) element.setAttribute('aria-label', value);
   });
+
+  document.querySelectorAll('[data-i18n-alt]').forEach((element) => {
+    const value = element.getAttribute(`data-alt-${suffix}`);
+    if (value !== null) element.setAttribute('alt', value);
+  });
+
+  document.querySelectorAll('[data-i18n-meta]').forEach((element) => {
+    const value = element.getAttribute(`data-meta-${suffix}`);
+    if (value !== null) element.setAttribute('content', value);
+  });
+
+  document.querySelectorAll('[data-lang-select]').forEach((button) => {
+    const active = button.getAttribute('data-lang-select') === language;
+    button.setAttribute('data-active', String(active));
+    button.setAttribute('aria-pressed', String(active));
+  });
+
+  const menuToggle = document.getElementById('menu-toggle');
+  if (menuToggle) {
+    setMenuToggleAria(menuToggle.getAttribute('aria-expanded') === 'true');
+  }
 };
 
 const initLanguage = () => {
-  let saved = null;
-  try {
-    saved = localStorage.getItem(storageKey);
-  } catch {
-    saved = null;
-  }
+  applyLanguage(getStoredLanguage());
 
-  applyLanguage(saved === 'sw' || saved === 'en' ? saved : 'en');
-
-  document.querySelectorAll('[data-lang-toggle]').forEach((button) => {
+  document.querySelectorAll('[data-lang-select]').forEach((button) => {
     button.addEventListener('click', () => {
-      const next = isSwahili() ? 'en' : 'sw';
-      applyLanguage(next);
-      try {
-        localStorage.setItem(storageKey, next);
-      } catch {
-        return;
-      }
+      const language = button.getAttribute('data-lang-select') === 'sw' ? 'sw' : 'en';
+      applyLanguage(language);
+      storeLanguage(language);
     });
   });
 };
@@ -78,14 +110,14 @@ const initMenu = () => {
   const close = () => {
     menu.classList.add('hidden');
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', isSwahili() ? 'Fungua menyu' : 'Open menu');
+    setMenuToggleAria(false);
   };
 
   toggle.addEventListener('click', () => {
     const opening = menu.classList.contains('hidden');
     menu.classList.toggle('hidden', !opening);
     toggle.setAttribute('aria-expanded', String(opening));
-    toggle.setAttribute('aria-label', opening ? (isSwahili() ? 'Funga menyu' : 'Close menu') : (isSwahili() ? 'Fungua menyu' : 'Open menu'));
+    setMenuToggleAria(opening);
   });
 
   menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));

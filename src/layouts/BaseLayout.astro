@@ -4,16 +4,19 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import QuestionPopup from '../components/QuestionPopup.astro';
 import QaribuBotWidget from '../components/QaribuBotWidget.astro';
+import { uiText } from '../data/ui-text';
 
 interface Props {
-  title?: string;
   description?: string;
+  descriptionSw?: string;
 }
 
+const brandTitle = 'PesaJamaa';
 const {
-  title = 'PesaJamaa | Community finance platform',
   description = 'Record pledges, manage donor details, send SMS reminders and review collection reports in one place.',
+  descriptionSw,
 } = Astro.props;
+const localizedDescription = descriptionSw ?? description;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImage = new URL('/og-image.svg', Astro.site).toString();
@@ -33,8 +36,22 @@ const organizationSchema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('pesaJamaaLanguage');
+        document.documentElement.lang = saved === 'sw' ? 'sw' : 'en';
+      } catch {
+        document.documentElement.lang = 'en';
+      }
+    </script>
+    <title>{brandTitle}</title>
+    <meta
+      name="description"
+      content={description}
+      data-i18n-meta
+      data-meta-en={description}
+      data-meta-sw={localizedDescription}
+    />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -42,13 +59,25 @@ const organizationSchema = {
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PesaJamaa" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={brandTitle} />
+    <meta
+      property="og:description"
+      content={description}
+      data-i18n-meta
+      data-meta-en={description}
+      data-meta-sw={localizedDescription}
+    />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={brandTitle} />
+    <meta
+      name="twitter:description"
+      content={description}
+      data-i18n-meta
+      data-meta-en={description}
+      data-meta-sw={localizedDescription}
+    />
     <meta name="twitter:image" content={ogImage} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -66,9 +95,9 @@ const organizationSchema = {
       href="#main"
       class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-btn focus:bg-primary focus:px-4 focus:py-2 focus:font-semibold focus:text-white"
       data-i18n
-      data-en="Skip to content"
-      data-sw="Ruka hadi maudhui"
-    >Skip to content</a>
+      data-en={uiText.skipContent.en}
+      data-sw={uiText.skipContent.sw}
+    >{uiText.skipContent.en}</a>
     <Navbar />
     <main id="main">
       <slot />

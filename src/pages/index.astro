@@ -3,8 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ModuleCard from '../components/ModuleCard.astro';
 import AudienceCard from '../components/AudienceCard.astro';
 import SectionTitle from '../components/SectionTitle.astro';
+import PlatformStats from '../components/PlatformStats.astro';
 import { insights } from '../data/insights';
 import { testimonials, testimonialsEnabled } from '../data/testimonials';
+import { uiText } from '../data/ui-text';
 
 const svg = (inner: string) =>
   `<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
@@ -150,6 +152,12 @@ const screenshots = [
   '/images/app-screen-8.jpg',
 ];
 
+const downloadPhones = [
+  '/images/pesajamaa-phone-sms.png',
+  '/images/pesajamaa-phone-pledges.png',
+  '/images/pesajamaa-phone-reports.png',
+];
+
 const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.brickmas.pesajamaa';
 
 const partners = [
@@ -201,15 +209,15 @@ const faqs = [
   {
     q: 'Is this website available in Kiswahili?',
     qSw: 'Je, tovuti hii inapatikana kwa Kiswahili?',
-    a: 'Yes. Use the language button in the menu to switch this website between English and Kiswahili.',
-    aSw: 'Ndiyo. Tumia kitufe cha lugha kwenye menyu kubadilisha tovuti hii kati ya Kiingereza na Kiswahili.',
+    a: 'Yes. Use the language selector in the header or mobile menu to switch this website between English and Kiswahili.',
+    aSw: 'Ndiyo. Tumia kichagua lugha kwenye vichwa au menyu ya simu kubadilisha tovuti hii kati ya Kiingereza na Kiswahili.',
   },
 ];
 ---
 
 <BaseLayout
-  title="PesaJamaa | Pledges, SMS follow-up and collection reports"
   description="Record pledges, manage donors, send SMS follow-ups and review collection reports in one web portal, with an Android companion app."
+  descriptionSw="Rekodi ahadi, wafadhili, ufuatiliaji wa SMS na ripoti za makusanyo kwenye portal moja ya wavuti, pamoja na programu ya Android inayosaidia."
 >
   <section class="relative isolate overflow-hidden border-b border-line bg-surface">
     <div class="absolute inset-0 -z-10" aria-hidden="true">
@@ -223,7 +231,7 @@ const faqs = [
       <div class="absolute inset-0 bg-gradient-to-b from-white/95 via-white/88 to-white/60 sm:bg-gradient-to-r sm:from-white/95 sm:via-white/78 sm:to-white/22 lg:via-white/64 lg:to-white/8"></div>
       <div class="absolute inset-0" style="background: radial-gradient(circle at 18% 34%, rgba(255, 255, 255, 0.92), transparent 38%), radial-gradient(circle at 82% 20%, rgba(147, 203, 198, 0.38), transparent 42%), linear-gradient(90deg, rgba(255, 255, 255, 0.2), transparent 42%, rgba(31, 45, 58, 0.1));"></div>
     </div>
-    <div class="container-px grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-20">
+    <div class="container-px grid items-center gap-8 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-12">
       <div class="max-w-xl">
         <span
           class="chip"
@@ -231,17 +239,17 @@ const faqs = [
           data-en="Community finance platform · Tanzania"
           data-sw="Jukwaa la fedha za jamii · Tanzania"
         >Community finance platform · Tanzania</span>
-        <h1 class="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
+        <h1 class="mt-4 text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
           <span data-i18n data-en="Community contributions," data-sw="Michango ya jamii," >Community contributions,</span>
-          <span class="block text-primary" data-i18n data-en="recorded with confidence." data-sw="imerekodiwa kwa uhakika.">recorded with confidence.</span>
+          <span class="block text-navy" data-i18n data-en="recorded with confidence." data-sw="imerekodiwa kwa uhakika.">recorded with confidence.</span>
         </h1>
         <p
-          class="mt-6 text-base leading-relaxed text-muted sm:text-lg"
+          class="mt-5 text-base font-medium leading-relaxed text-navy/90 sm:text-lg"
           data-i18n
           data-en="PesaJamaa brings pledges, donors, SMS follow-up and collection reports into one web portal, so your group can stop relying on scattered paper lists and chat threads."
           data-sw="PesaJamaa inakusanya ahadi, wafadhili, ufuatiliaji wa SMS na ripoti za makusanyo kwenye portal moja ya wavuti, ili kikundi chako kiache kutegemea orodha za karatasi na gumzo zilizotawanyika."
         >PesaJamaa brings pledges, donors, SMS follow-up and collection reports into one web portal, so your group can stop relying on scattered paper lists and chat threads.</p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
           <a
             href="https://portal.pesajamaa.co.tz/register"
             class="inline-flex h-12 items-center justify-center rounded-btn bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
@@ -257,7 +265,7 @@ const faqs = [
             data-sw="Omba onyesho"
           >Request a demo</a>
         </div>
-        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-muted">
+        <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-navy/80">
           <span data-i18n data-en="Web portal" data-sw="Portal ya wavuti">Web portal</span>
           <span class="h-1 w-1 rounded-full bg-accent" aria-hidden="true"></span>
           <span data-i18n data-en="Android companion app" data-sw="Programu ya Android">Android companion app</span>
@@ -276,20 +284,45 @@ const faqs = [
             </div>
             <span class="text-[11px] font-semibold text-muted">pesajamaa.co.tz</span>
           </div>
-          <div class="grid grid-cols-3 gap-3 pt-4">
-            {screenshots.slice(0, 3).map((src, index) => (
-              <div class="overflow-hidden rounded-btn border border-line bg-surface">
-                <img
-                  src={src}
-                  alt={`PesaJamaa Android app screen ${index + 1}`}
-                  class="h-full w-full object-cover"
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                />
-              </div>
-            ))}
+          <div class="mx-auto flex w-full max-w-[460px] items-center justify-center px-2 pb-5 pt-3">
+            <div class="relative z-0 w-[31%] max-w-[140px] -mr-3 -rotate-[8deg] overflow-hidden rounded-[1.15rem] border-[5px] border-white bg-surface shadow-panel sm:-mr-4">
+              <img
+                src={screenshots[0]}
+                alt={uiText.appScreen(1).en}
+                data-i18n-alt
+                data-alt-en={uiText.appScreen(1).en}
+                data-alt-sw={uiText.appScreen(1).sw}
+                class="aspect-[9/16] w-full object-cover"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+            <div class="relative z-20 w-[38%] max-w-[176px] -my-3 overflow-hidden rounded-[1.35rem] border-[5px] border-white bg-surface shadow-panel">
+              <img
+                src={screenshots[1]}
+                alt={uiText.appScreen(2).en}
+                data-i18n-alt
+                data-alt-en={uiText.appScreen(2).en}
+                data-alt-sw={uiText.appScreen(2).sw}
+                class="aspect-[9/16] w-full object-cover"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+            <div class="relative z-0 w-[31%] max-w-[140px] -ml-3 rotate-[8deg] overflow-hidden rounded-[1.15rem] border-[5px] border-white bg-surface shadow-panel sm:-ml-4">
+              <img
+                src={screenshots[2]}
+                alt={uiText.appScreen(3).en}
+                data-i18n-alt
+                data-alt-en={uiText.appScreen(3).en}
+                data-alt-sw={uiText.appScreen(3).sw}
+                class="aspect-[9/16] w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
           </div>
-          <div class="mt-4 rounded-btn bg-accent-soft p-4">
+          <div class="mt-3 rounded-btn bg-accent-soft p-3">
             <p class="text-xs font-bold uppercase tracking-wide text-primary" data-i18n data-en="What you see" data-sw="Unachokiona">What you see</p>
             <p
               class="mt-1 text-sm text-ink"
@@ -307,7 +340,9 @@ const faqs = [
     </div>
   </section>
 
-  <section id="trust" class="section-tight border-b border-line bg-white">
+  <PlatformStats />
+
+  <section id="trust" class="section-tight !py-7 border-b border-line bg-white sm:!py-9">
     <div class="container-px">
       <p
         class="text-center text-xs font-bold uppercase tracking-[0.14em] text-muted"
@@ -315,14 +350,21 @@ const faqs = [
         data-en="Trusted by groups around Tanzania"
         data-sw="Wanaaminiwa na vikundi kote Tanzania"
       >Trusted by groups around Tanzania</p>
-      <div class="marquee-shell mt-6" tabindex="0" aria-label="Trusted by groups around Tanzania logos; animation pauses on focus or hover">
+      <div
+        class="marquee-shell mt-4"
+        tabindex="0"
+        aria-label={uiText.trustedMarquee.en}
+        data-i18n-aria
+        data-aria-en={uiText.trustedMarquee.en}
+        data-aria-sw={uiText.trustedMarquee.sw}
+      >
         <div class="marquee-track marquee-track-right">
           {
             [0, 1].map((copy) => (
               <div class="flex shrink-0 items-center gap-3 pr-3" aria-hidden={copy === 1}>
                 {
                   partners.map((partner) => (
-                    <div class="flex h-16 w-[180px] shrink-0 items-center justify-center rounded-btn border border-line bg-white px-4">
+                    <div class="flex h-14 w-[164px] shrink-0 items-center justify-center rounded-btn border border-line bg-white px-4">
                       <img
                         src={`/partners/${partner.file}`}
                         alt={copy === 1 ? '' : partner.name}
@@ -339,7 +381,7 @@ const faqs = [
         </div>
       </div>
       <p
-        class="mt-4 text-center text-[11px] text-muted"
+        class="mt-3 text-center text-[11px] text-muted"
         data-i18n
         data-en="Payment and network brands shown in earlier versions of this site."
         data-sw="Chapa za malipo na mitandao zilizoonyeshwa kwenye matoleo ya awali ya tovuti hii."
@@ -360,7 +402,14 @@ const faqs = [
         subtitleEn="The original module categories are preserved. Labels show what is available in the portal today, what is a use case, and what remains on the roadmap."
         subtitleSw="Makundi ya awali ya moduli yamehifadhiwa. Lebo zinaonyesha kilichopo kwenye portal leo, matumizi yanayofaa, na kilichobaki kwenye maendeleo."
       />
-      <div class="modules-marquee mt-10" tabindex="0" aria-label="Community finance modules; animation pauses on focus or hover">
+      <div
+        class="modules-marquee mt-10"
+        tabindex="0"
+        aria-label={uiText.modulesMarquee.en}
+        data-i18n-aria
+        data-aria-en={uiText.modulesMarquee.en}
+        data-aria-sw={uiText.modulesMarquee.sw}
+      >
         <div class="modules-marquee-track">
           {
             [0, 1].map((copy) => (
@@ -471,6 +520,9 @@ const faqs = [
             <img
               src={src}
               alt={`PesaJamaa pledge workflow screen ${index + 1}`}
+              data-i18n-alt
+              data-alt-en={`PesaJamaa pledge workflow screen ${index + 1}`}
+              data-alt-sw={`Skrini ya mtiririko wa ahadi ya PesaJamaa ${index + 1}`}
               class="h-64 w-full object-cover object-top sm:h-72"
               loading="lazy"
               decoding="async"
@@ -489,6 +541,9 @@ const faqs = [
             <img
               src={src}
               alt={`PesaJamaa follow-up screen ${index + 1}`}
+              data-i18n-alt
+              data-alt-en={`PesaJamaa follow-up screen ${index + 1}`}
+              data-alt-sw={`Skrini ya ufuatiliaji wa PesaJamaa ${index + 1}`}
               class="h-56 w-full object-cover object-top sm:h-64"
               loading="lazy"
               decoding="async"
@@ -586,10 +641,20 @@ const faqs = [
                     <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-accent-soft text-sm font-bold text-primary">{testimonial.initials}</span>
                     <svg class="h-6 w-6 text-accent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 6C5 7.4 3.5 9.8 3.5 12.8c0 2.6 1.5 4.4 3.7 4.4 2 0 3.4-1.4 3.4-3.3 0-1.8-1.2-3.1-2.9-3.1-.3 0-.7 0-.9.1.4-1.2 1.3-2.2 2.5-2.9L7.5 6Zm9 0c-2.5 1.4-4 3.8-4 6.8 0 2.6 1.5 4.4 3.7 4.4 2 0 3.4-1.4 3.4-3.3 0-1.8-1.2-3.1-2.9-3.1-.3 0-.7 0-.9.1.4-1.2 1.3-2.2 2.5-2.9L16.5 6Z" /></svg>
                   </div>
-                  <blockquote class="mt-5 flex-1 text-sm leading-relaxed text-ink">“{testimonial.quote}”</blockquote>
+                  <blockquote
+                    class="mt-5 flex-1 text-sm leading-relaxed text-ink"
+                    data-i18n
+                    data-en={`“${testimonial.quoteEn}”`}
+                    data-sw={`“${testimonial.quoteSw}”`}
+                  >“{testimonial.quoteSw}”</blockquote>
                   <figcaption class="mt-6 border-t border-line pt-4">
                     <p class="text-sm font-bold text-ink">{testimonial.name}</p>
-                    <p class="mt-0.5 text-xs text-muted">{testimonial.role}</p>
+                    <p
+                      class="mt-0.5 text-xs text-muted"
+                      data-i18n
+                      data-en={testimonial.roleEn}
+                      data-sw={testimonial.roleSw}
+                    >{testimonial.roleEn}</p>
                   </figcaption>
                 </figure>
               ))
@@ -641,18 +706,37 @@ const faqs = [
           data-sw="Android tu. Hakipakuliwi kwenye App Store kwa sababu programu ya iOS haijathibitishwa."
         >Android only. No App Store download is listed because no iOS app was verified.</p>
       </div>
-      <div class="grid grid-cols-3 gap-3 sm:gap-4">
-        {screenshots.slice(3, 6).map((src, index) => (
-          <div class="overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-card">
-            <img
-              src={src}
-              alt={`PesaJamaa Android app screen ${index + 4}`}
-              class="h-full w-full object-cover"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        ))}
+      <div class="relative mx-auto flex h-[420px] w-full max-w-md items-center justify-center sm:h-[520px]">
+        <img
+          src={downloadPhones[0]}
+          alt={uiText.phone.en}
+          data-i18n-alt
+          data-alt-en={uiText.phone.en}
+          data-alt-sw={uiText.phone.sw}
+          class="absolute left-0 top-8 w-[56%] max-w-[210px] -rotate-[7deg] object-contain opacity-95"
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          src={downloadPhones[2]}
+          alt={uiText.phone.en}
+          data-i18n-alt
+          data-alt-en={uiText.phone.en}
+          data-alt-sw={uiText.phone.sw}
+          class="absolute right-0 top-12 w-[56%] max-w-[210px] rotate-[7deg] object-contain opacity-95"
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          src={downloadPhones[1]}
+          alt={uiText.phone.en}
+          data-i18n-alt
+          data-alt-en={uiText.phone.en}
+          data-alt-sw={uiText.phone.sw}
+          class="relative z-10 w-[62%] max-w-[260px] object-contain drop-shadow-2xl"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     </div>
   </section>
@@ -765,9 +849,9 @@ const faqs = [
           href="/contact"
           class="inline-flex h-12 items-center justify-center rounded-btn border border-white/40 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10"
           data-i18n
-          data-en="Request a demo"
-          data-sw="Omba onyesho"
-        >Request a demo</a>
+          data-en="Talk to advisor"
+          data-sw="zungumza na mshauri"
+        >Talk to advisor</a>
       </div>
     </div>
   </section>

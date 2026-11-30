@@ -550,9 +550,9 @@ export const contactPage: InfoPage = {
       body:
         'The help centre and guides describe the verified portal areas and SMS tools before you contact support.',
       bodySw:
-        'Kituo cha usaidizi na miongozo vinajulisha maeneo yaliyothibitishwa ya portal na zana za SMS kabla ya kuwasiliana na usaidizi.',
+        'Kituo cha msaada na miongozo vinajulisha maeneo yaliyothibitishwa ya portal na zana za SMS kabla ya kuwasiliana na usaidizi.',
       bullets: [
-        { en: 'Help centre', sw: 'Kituo cha usaidizi' },
+        { en: 'Help centre', sw: 'Kituo cha msaada' },
         { en: 'Guides', sw: 'Miongozo' },
         { en: 'Web portal overview', sw: 'Muhtasari wa portal ya wavuti' },
       ],
@@ -568,7 +568,7 @@ export const contactPage: InfoPage = {
     },
     {
       title: 'Help centre',
-      titleSw: 'Kituo cha usaidizi',
+      titleSw: 'Kituo cha msaada',
       body: 'Find the portal area you need to check.',
       bodySw: 'Pata eneo la portal unalohitaji kukagua.',
       href: '/help-center',
@@ -740,7 +740,7 @@ export const helpCenterPage: InfoPage = {
   eyebrow: 'Resources · Help Center',
   eyebrowSw: 'Rasilimali · Kituo cha Usaidizi',
   title: 'Help centre',
-  titleSw: 'Kituo cha usaidizi',
+  titleSw: 'Kituo cha msaada',
   intro:
     'Find where the verified portal areas are and what to check before contacting support on WhatsApp.',
   introSw:

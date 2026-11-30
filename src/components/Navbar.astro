@@ -1,5 +1,7 @@
 ---
 import { featurePages, solutionPages, toolPages } from '../data/module-pages';
+import LanguageSelector from './LanguageSelector.astro';
+import { uiText } from '../data/ui-text';
 
 const featureHref = (slug: string) => featurePages.some((page) => page.slug === slug) ? `/features/${slug}` : '/features';
 const solutionHref = (slug: string) => solutionPages.some((page) => page.slug === slug) ? `/solutions/${slug}` : '/solutions';
@@ -40,7 +42,7 @@ const menus = [
     href: '/pricing',
     items: [
       { label: 'Plans & pricing', labelSw: 'Mipango na bei', href: '/pricing' },
-      { label: 'Request a demo', labelSw: 'Omba onyesho', href: '/contact' },
+      { label: 'Talk to advisor', labelSw: 'Zungumza na mshauri', href: '/contact' },
       { label: 'Create account', labelSw: 'Fungua akaunti', href: 'https://portal.pesajamaa.co.tz/register' },
     ],
   },
@@ -73,9 +75,31 @@ const menus = [
 ---
 
 <header id="site-header" class="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur-sm">
-  <nav class="container-px flex h-[68px] items-center justify-between gap-6" aria-label="Primary">
-    <a href="/" class="flex shrink-0 items-center" aria-label="PesaJamaa home">
-      <img src="/pesajamaa-logo.svg" alt="PesaJamaa" width="124" height="44" class="h-9 w-auto" />
+  <nav
+    class="container-px flex h-[68px] items-center justify-between gap-6"
+    aria-label={uiText.primaryNav.en}
+    data-i18n-aria
+    data-aria-en={uiText.primaryNav.en}
+    data-aria-sw={uiText.primaryNav.sw}
+  >
+    <a
+      href="/"
+      class="flex shrink-0 items-center"
+      aria-label={uiText.home.en}
+      data-i18n-aria
+      data-aria-en={uiText.home.en}
+      data-aria-sw={uiText.home.sw}
+    >
+      <img
+        src="/pesajamaa-logo.svg"
+        alt={uiText.logoAlt.en}
+        width="124"
+        height="44"
+        class="h-9 w-auto"
+        data-i18n-alt
+        data-alt-en={uiText.logoAlt.en}
+        data-alt-sw={uiText.logoAlt.sw}
+      />
     </a>
 
     <ul class="hidden items-center gap-5 lg:flex">
@@ -113,24 +137,14 @@ const menus = [
     </ul>
 
     <div class="hidden items-center gap-3 lg:flex">
-      <button
-        type="button"
-        data-lang-toggle
-        class="inline-flex h-9 min-w-[68px] items-center justify-center rounded-btn border border-line px-2 text-xs font-bold uppercase tracking-wide text-ink transition-colors hover:border-primary/40"
-        aria-label="Badilisha lugha kuwa Kiswahili"
-      >
-        <span class="inline-flex items-center gap-1.5">
-          <img src="/tanzania-flag.svg" alt="Tanzania national flag" width="20" height="14" class="h-3.5 w-5 rounded-[2px] object-cover" decoding="async" />
-          <span data-lang-label>SW</span>
-        </span>
-      </button>
+      <LanguageSelector />
       <a
         href="/contact"
         class="inline-flex h-10 items-center justify-center rounded-btn border border-primary/30 px-4 text-sm font-semibold text-primary transition-colors hover:bg-accent-soft"
         data-i18n
-        data-en="Request a demo"
-        data-sw="Omba onyesho"
-      >Request a demo</a>
+        data-en="Talk to advisor"
+        data-sw="Zungumza na mshauri"
+      >Talk to advisor</a>
       <a
         href="https://portal.pesajamaa.co.tz/register"
         class="inline-flex h-10 items-center justify-center rounded-btn bg-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
@@ -141,22 +155,16 @@ const menus = [
     </div>
 
     <div class="flex items-center gap-2 lg:hidden">
-      <button
-        type="button"
-        data-lang-toggle
-        class="inline-flex h-9 min-w-[68px] items-center justify-center rounded-btn border border-line px-2 text-xs font-bold uppercase tracking-wide text-ink"
-        aria-label="Badilisha lugha kuwa Kiswahili"
-      >
-        <span class="inline-flex items-center gap-1.5">
-          <img src="/tanzania-flag.svg" alt="Tanzania national flag" width="20" height="14" class="h-3.5 w-5 rounded-[2px] object-cover" decoding="async" />
-          <span data-lang-label>SW</span>
-        </span>
-      </button>
+      <LanguageSelector />
       <button
         type="button"
         id="menu-toggle"
         class="inline-flex h-10 w-10 items-center justify-center rounded-btn border border-line text-ink"
-        aria-label="Open menu"
+        aria-label={uiText.openMenu.en}
+        data-aria-open-en={uiText.openMenu.en}
+        data-aria-open-sw={uiText.openMenu.sw}
+        data-aria-close-en={uiText.closeMenu.en}
+        data-aria-close-sw={uiText.closeMenu.sw}
         aria-expanded="false"
         aria-controls="mobile-menu"
       >
@@ -186,7 +194,10 @@ const menus = [
                   data-dropdown-toggle
                   aria-expanded="false"
                   aria-controls={`mobile-menu-${menu.id}`}
-                  aria-label={`Toggle ${menu.label} menu`}
+                  aria-label={uiText.toggleMenu(menu.label, menu.labelSw).en}
+                  data-i18n-aria
+                  data-aria-en={uiText.toggleMenu(menu.label, menu.labelSw).en}
+                  data-aria-sw={uiText.toggleMenu(menu.label, menu.labelSw).sw}
                   class="inline-flex h-9 w-9 items-center justify-center rounded-btn border border-line text-ink"
                 >
                   <svg class="h-4 w-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
@@ -216,9 +227,9 @@ const menus = [
           href="/contact"
           class="inline-flex h-11 items-center justify-center rounded-btn border border-primary/30 px-4 text-sm font-semibold text-primary"
           data-i18n
-          data-en="Request a demo"
-          data-sw="Omba onyesho"
-        >Request a demo</a>
+          data-en="Talk to advisor"
+          data-sw="Zungumza na mshauri"
+        >Talk to advisor</a>
         <a
           href="https://portal.pesajamaa.co.tz/register"
           class="inline-flex h-11 items-center justify-center rounded-btn bg-primary px-4 text-sm font-semibold text-white"

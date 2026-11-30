@@ -1,15 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
+import { uiText } from '../data/ui-text';
 ---
 
 <BaseLayout
-  title="Pricing · PesaJamaa"
   description="PesaJamaa plans depend on group size and SMS needs. Request a demo for current pricing details."
+  descriptionSw="Mipango ya PesaJamaa inategemea ukubwa wa kikundi na mahitaji ya SMS. Omba onyesho kwa maelezo ya bei ya sasa."
 >
   <section class="border-b border-line bg-surface">
     <div class="container-px py-12 lg:py-16">
-      <nav class="mb-6 text-xs font-semibold text-muted" aria-label="Breadcrumb">
+      <nav
+        class="mb-6 text-xs font-semibold text-muted"
+        aria-label={uiText.breadcrumb.en}
+        data-i18n-aria
+        data-aria-en={uiText.breadcrumb.en}
+        data-aria-sw={uiText.breadcrumb.sw}
+      >
         <ol class="flex flex-wrap items-center gap-2">
           <li><a href="/" class="text-primary hover:underline" data-i18n data-en="Home" data-sw="Mwanzo">Home</a></li>
           <li aria-hidden="true">/</li>
@@ -22,7 +29,7 @@ import SectionTitle from '../components/SectionTitle.astro';
         <p class="mt-5 text-base leading-relaxed text-muted sm:text-lg" data-i18n data-en="The right plan depends on your group size, the number of users and how many SMS reminders you send. Talk to us for the current options." data-sw="Mpango sahihi hutegemea ukubwa wa kikundi, idadi ya watumiaji na kiasi cha vikumbusho vya SMS unachotuma. Zungumza nasi kwa chaguo za sasa.">The right plan depends on your group size, the number of users and how many SMS reminders you send. Talk to us for the current options.</p>
         <div class="mt-7 flex flex-col gap-3 sm:flex-row">
           <a href="/contact" class="inline-flex h-11 items-center justify-center rounded-btn bg-primary px-5 text-sm font-semibold text-white hover:bg-primary-hover" data-i18n data-en="Request a demo" data-sw="Omba onyesho">Request a demo</a>
-          <a href="https://wa.me/255616524726" target="_blank" rel="noopener noreferrer" class="inline-flex h-11 items-center justify-center rounded-btn border border-primary/30 px-5 text-sm font-semibold text-primary hover:bg-accent-soft" data-i18n data-en="Ask on WhatsApp" data-sw="Uliza kwenye WhatsApp">Ask on WhatsApp</a>
+          <a href="https://wa.me/255616524726" target="_blank" rel="noopener noreferrer" class="inline-flex h-11 items-center justify-center rounded-btn border border-primary/30 px-5 text-sm font-semibold text-primary hover:bg-accent-soft" data-i18n data-en="Ask on WhatsApp" data-sw="Uliza kupitia WhatsApp">Ask on WhatsApp</a>
         </div>
       </div>
     </div>

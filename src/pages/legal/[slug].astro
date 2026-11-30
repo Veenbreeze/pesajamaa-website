@@ -15,6 +15,6 @@ interface Props {
 const { page } = Astro.props;
 ---
 
-<BaseLayout title={`${page.title} · PesaJamaa`} description={page.intro}>
+<BaseLayout description={page.intro} descriptionSw={page.introSw}>
   <InfoPage page={page} category="Legal" categorySw="Kisheria" />
 </BaseLayout>

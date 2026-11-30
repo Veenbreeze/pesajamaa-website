@@ -1,0 +1,47 @@
+---
+import { uiText } from '../data/ui-text';
+
+interface Props {
+  className?: string;
+}
+
+const { className = '' } = Astro.props;
+---
+
+<div
+  class={`language-selector ${className}`}
+  role="group"
+  aria-label={uiText.language.en}
+  data-i18n-aria
+  data-aria-en={uiText.language.en}
+  data-aria-sw={uiText.language.sw}
+>
+  <button
+    type="button"
+    data-lang-select="en"
+    data-active="true"
+    aria-pressed="true"
+    class="language-option"
+  >
+    <span>{uiText.english.en}</span>
+  </button>
+  <button
+    type="button"
+    data-lang-select="sw"
+    data-active="false"
+    aria-pressed="false"
+    class="language-option"
+  >
+    <img
+      src="/tanzania-flag.svg"
+      alt={uiText.flagAlt.en}
+      width="16"
+      height="11"
+      decoding="async"
+      data-i18n-alt
+      data-alt-en={uiText.flagAlt.en}
+      data-alt-sw={uiText.flagAlt.sw}
+    />
+    <span>{uiText.kiswahili.en}</span>
+  </button>
+</div>

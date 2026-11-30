@@ -1,5 +1,6 @@
 ---
 import type { InfoPage } from '../data/types';
+import { uiText } from '../data/ui-text';
 
 interface Props {
   page: InfoPage;
@@ -13,7 +14,13 @@ const { title, titleSw, intro, introSw, sections, cards } = page;
 
 <section class="relative overflow-hidden border-b border-line bg-surface">
   <div class="container-px py-10 lg:py-14">
-    <nav class="mb-6 text-xs font-semibold text-muted" aria-label="Breadcrumb">
+    <nav
+      class="mb-6 text-xs font-semibold text-muted"
+      aria-label={uiText.breadcrumb.en}
+      data-i18n-aria
+      data-aria-en={uiText.breadcrumb.en}
+      data-aria-sw={uiText.breadcrumb.sw}
+    >
       <ol class="flex flex-wrap items-center gap-2">
         <li><a href="/" class="text-primary hover:underline" data-i18n data-en="Home" data-sw="Mwanzo">Home</a></li>
         <li aria-hidden="true">/</li>

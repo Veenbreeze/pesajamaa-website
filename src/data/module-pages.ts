@@ -4,7 +4,7 @@ export const solutionPages: InfoPage[] = [
   {
     slug: 'churches',
     eyebrow: 'Solutions · Churches',
-    eyebrowSw: 'Ufumbuzi · Makanisa',
+    eyebrowSw: 'Suluhisho · Makanisa',
     title: 'Pledge records for church teams',
     titleSw: 'Kumbukumbu za ahadi kwa timu za kanisa',
     intro:
@@ -76,7 +76,7 @@ export const solutionPages: InfoPage[] = [
   {
     slug: 'vicoba-chamas',
     eyebrow: 'Solutions · VICOBA / Chamas',
-    eyebrowSw: 'Ufumbuzi · VICOBA / Chamas',
+    eyebrowSw: 'Suluhisho · VICOBA / Chamas',
     title: 'Pledge tracking and SMS for chamas',
     titleSw: 'Ufuatiliaji wa ahadi na SMS kwa chamas',
     intro:
@@ -148,7 +148,7 @@ export const solutionPages: InfoPage[] = [
   {
     slug: 'ngos',
     eyebrow: 'Solutions · NGOs',
-    eyebrowSw: 'Ufumbuzi · NGOs',
+    eyebrowSw: 'Suluhisho · NGOs',
     title: 'Pledge and donor records for NGOs',
     titleSw: 'Kumbukumbu za ahadi na wafadhili kwa NGOs',
     intro:
@@ -220,7 +220,7 @@ export const solutionPages: InfoPage[] = [
   {
     slug: 'event-organizers',
     eyebrow: 'Solutions · Event Organizers',
-    eyebrowSw: 'Ufumbuzi · Waandaji wa Matukio',
+    eyebrowSw: 'Suluhisho · Waandaji wa Matukio',
     title: 'Pledge collection and SMS for events',
     titleSw: 'Ukusanyaji wa ahadi na SMS kwa matukio',
     intro:
@@ -292,7 +292,7 @@ export const solutionPages: InfoPage[] = [
   {
     slug: 'schools',
     eyebrow: 'Solutions · Schools',
-    eyebrowSw: 'Ufumbuzi · Shule',
+    eyebrowSw: 'Suluhisho · Shule',
     title: 'Pledge records for school projects',
     titleSw: 'Kumbukumbu za ahadi kwa miradi ya shule',
     intro:
