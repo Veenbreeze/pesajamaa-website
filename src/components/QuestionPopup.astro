@@ -1,0 +1,45 @@
+---
+const whatsappUrl = 'https://wa.me/255616524726';
+---
+
+<aside
+  id="question-popup"
+  data-question-popup
+  class="fixed bottom-24 left-5 right-5 z-[60] hidden rounded-card border border-line bg-white p-5 shadow-panel sm:left-auto sm:right-5 sm:w-[22rem]"
+  aria-label="Quick question"
+>
+  <button
+    type="button"
+    data-popup-close
+    aria-label="Close question prompt"
+    class="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-btn text-muted transition-colors hover:bg-surface hover:text-ink"
+  >
+    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18" /></svg>
+  </button>
+  <p class="text-xs font-bold uppercase tracking-[0.14em] text-primary" data-i18n data-en="Quick question" data-sw="Swali la haraka">Quick question</p>
+  <h2 class="mt-2 text-lg font-bold text-ink" data-i18n data-en="Need help choosing?" data-sw="Unahitaji msaada wa kuchagua?">Need help choosing?</h2>
+  <p
+    class="mt-2 text-sm leading-relaxed text-muted"
+    data-i18n
+    data-en="Ask us about pledges, SMS follow-up or the Android app, or read the quick answers first."
+    data-sw="Tulize kuhusu ahadi, ufuatiliaji wa SMS au programu ya Android, au soma majibu ya haraka kwanza."
+  >Ask us about pledges, SMS follow-up or the Android app, or read the quick answers first.</p>
+  <div class="mt-4 flex flex-col gap-2">
+    <a
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex h-10 items-center justify-center rounded-btn bg-primary text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+      data-i18n
+      data-en="Ask on WhatsApp"
+      data-sw="Uliza kupitia WhatsApp"
+    >Ask on WhatsApp</a>
+    <a
+      href="/help-center"
+      class="inline-flex h-10 items-center justify-center rounded-btn border border-line text-sm font-semibold text-ink transition-colors hover:border-primary/40 hover:text-primary"
+      data-i18n
+      data-en="Read quick answers"
+      data-sw="Soma majibu ya haraka"
+    >Read quick answers</a>
+  </div>
+</aside>

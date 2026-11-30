@@ -1,151 +1,112 @@
 ---
-/**
- * Footer — deep navy. The real logo has dark text, so it sits on a white
- * rounded chip here (never directly on the navy).
- */
-const link = (label: string, labelSw: string, href: string) => ({ label, labelSw, href });
+const year = new Date().getFullYear();
 
-const socialLinks = [
-  { label: 'PesaJamaa on Instagram', href: 'https://www.instagram.com/pesajamaa/', icon: 'instagram' },
-  { label: 'PesaJamaa on YouTube', href: 'https://www.youtube.com/@pesajamaatanzania', icon: 'youtube' },
-] as const;
-
-const columns = [
+const groups = [
   {
-    title: 'Solutions',
-    swTitle: 'Ufumbuzi',
+    title: 'Explore',
+    titleSw: 'Chunguza',
     links: [
-      link('Churches', 'Makanisa', '/solutions/churches'),
-      link('VICOBA / Chamas', 'VICOBA / Chamas', '/solutions/vicoba-chamas'),
-      link('NGOs', 'NGOs', '/solutions/ngos'),
-      link('Event Organizers', 'Waandaji wa Matukio', '/solutions/event-organizers'),
-      link('Schools', 'Shule', '/solutions/schools'),
+      { label: 'Home', labelSw: 'Mwanzo', href: '/' },
+      { label: 'Features', labelSw: 'Vipengele', href: '/features' },
+      { label: 'Solutions', labelSw: 'Suluhisho', href: '/solutions' },
+      { label: 'Pricing', labelSw: 'Bei', href: '/pricing' },
+      { label: 'How it works', labelSw: 'Jinsi inavyofanya kazi', href: '/how-it-works' },
     ],
   },
   {
-    title: 'Features',
-    swTitle: 'Vipengele',
+    title: 'Platform',
+    titleSw: 'Jukwaa',
     links: [
-      link('Pledges', 'Ahadi', '/features/pledges'),
-      link('Events', 'Matukio', '/features/events'),
-      link('Bulk SMS', 'SMS za Wingi', '/features/bulk-sms'),
-      link('Group Savings', 'Akiba ya Kikundi', '/features/group-savings'),
-      link('Receipts', 'Risiti', '/features/receipts'),
-    ],
-  },
-  {
-    title: 'Tools',
-    swTitle: 'Zana',
-    links: [
-      link('Web Portal', 'Portal ya Wavuti', '/tools/web-portal'),
-      link('Android App', 'Programu ya Android', '/tools/android-app'),
-      link('Reports', 'Ripoti', '/tools/reports'),
-      link('Notifications', 'Arifa', '/tools/notifications'),
-      link('Payments', 'Malipo', '/tools/payments'),
+      { label: 'Pledges', labelSw: 'Ahadi', href: '/features/pledges' },
+      { label: 'Bulk SMS', labelSw: 'SMS za wingi', href: '/features/bulk-sms' },
+      { label: 'Reports', labelSw: 'Ripoti', href: '/features/reports' },
+      { label: 'Web portal', labelSw: 'Portal ya wavuti', href: '/tools/web-portal' },
+      { label: 'Android app', labelSw: 'Programu ya Android', href: '/tools/android-app' },
     ],
   },
   {
     title: 'Resources',
-    swTitle: 'Rasilimali',
+    titleSw: 'Rasilimali',
     links: [
-      link('Insights', 'Maarifa', '/insights'),
-      link('How it works', 'Inafanya kazi vipi', '/how-it-works'),
-      link('Help Center', 'Kituo cha Usaidizi', '/help-center'),
-      link('Guides', 'Mwongozo', '/guides'),
+      { label: 'Help centre', labelSw: 'Kituo cha msaada', href: '/help-center' },
+      { label: 'Guides', labelSw: 'Miongozo', href: '/guides' },
+      { label: 'Insights', labelSw: 'Maarifa', href: '/insights' },
+      { label: 'Partners', labelSw: 'Washirika', href: '/partners' },
     ],
   },
   {
     title: 'Company',
-    swTitle: 'Kampuni',
+    titleSw: 'Kampuni',
     links: [
-      link('About', 'Kuhusu', '/about'),
-      link('Careers', 'Kazi', '/careers'),
-      link('Contact', 'Mawasiliano', '/contact'),
-      link('Partners', 'Washirika', '/partners'),
-    ],
-  },
-  {
-    title: 'Legal',
-    swTitle: 'Kisheria',
-    links: [
-      link('Privacy', 'Faragha', '/legal/privacy'),
-      link('Terms', 'Masharti', '/legal/terms'),
-      link('Security', 'Usalama', '/legal/security'),
-      link('Cookies', 'Vidakuzi', '/legal/cookies'),
+      { label: 'About', labelSw: 'Kuhusu', href: '/about' },
+      { label: 'Careers', labelSw: 'Kazi', href: '/careers' },
+      { label: 'Contact', labelSw: 'Wasiliana', href: '/contact' },
+      { label: 'Create account', labelSw: 'Fungua akaunti', href: 'https://portal.pesajamaa.co.tz/register' },
     ],
   },
 ];
+
+const legalLinks = [
+  { label: 'Privacy', labelSw: 'Faragha', href: '/legal/privacy' },
+  { label: 'Terms', labelSw: 'Masharti', href: '/legal/terms' },
+  { label: 'Security', labelSw: 'Usalama', href: '/legal/security' },
+  { label: 'Cookie notes', labelSw: 'Maelezo ya vidakuzi', href: '/legal/cookies' },
+];
 ---
 
-<footer class="relative overflow-hidden bg-navy text-slate-300">
-  <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-leaf/70 to-transparent"></div>
-  <div class="pointer-events-none absolute -left-32 -top-32 h-64 w-64 rounded-full bg-leaf/15 blur-3xl"></div>
-  <div class="pointer-events-none absolute -bottom-40 right-0 h-72 w-72 rounded-full bg-accent/10 blur-3xl"></div>
-  <div class="container-px relative py-9 sm:py-11">
-    <div class="grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-10">
-      <!-- Brand block -->
-      <div class="max-w-xs">
-        <div class="clay-pill inline-flex rounded-xl bg-white p-1.5">
-          <img src="/pesajamaa-logo.svg" alt="PesaJamaa" width="80" height="36" class="h-8 w-auto" />
-        </div>
+<footer class="border-t border-white/10 bg-ink text-white/70">
+  <div class="container-px py-14 lg:py-16">
+    <div class="grid gap-12 lg:grid-cols-[1.25fr_2.75fr] lg:gap-16">
+      <div class="max-w-sm">
+        <a href="/" class="inline-flex rounded-btn bg-white p-2" aria-label="PesaJamaa home">
+          <img src="/pesajamaa-logo.svg" alt="PesaJamaa" width="132" height="46" class="h-9 w-auto" />
+        </a>
         <p
-          class="mt-3 text-[13px] leading-relaxed text-slate-400"
+          class="mt-5 text-sm leading-relaxed text-white/65"
           data-i18n
-          data-en="One platform to run your community's finances: pledges, savings, events and reminders, all in one transparent place."
-          data-sw="Jukwaa moja la kuendesha fedha za jamii yako: ahadi, akiba, matukio na vikumbusho, vyote kwenye sehemu moja ya uwazi."
+          data-en="PesaJamaa brings pledges, donors, SMS follow-up and collection reports into one web portal, with a companion Android app."
+          data-sw="PesaJamaa inakusanya ahadi, wafadhili, ufuatiliaji wa SMS na ripoti za makusanyo kwenye portal moja ya wavuti, pamoja na programu ya Android inayosaidia."
+        >PesaJamaa brings pledges, donors, SMS follow-up and collection reports into one web portal, with a companion Android app.</p>
+        <a
+          href="https://wa.me/255616524726"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-btn bg-accent px-5 text-sm font-bold text-ink transition-colors hover:bg-white"
+          data-i18n
+          data-en="Ask us on WhatsApp"
+          data-sw="Ulize kwenye WhatsApp"
         >
-          One platform to run your community's finances: pledges, savings,
-          events and reminders, all in one transparent place.
-        </p>
-        <div class="mt-3 flex flex-wrap items-center gap-2">
-          <!-- Social icons -->
-          {
-            socialLinks.map((social) => (
-              <a
-                href={social.href}
-                aria-label={social.label}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="clay-dark flex h-9 w-9 items-center justify-center rounded-xl text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-leaf hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-soft"
-              >
-                {social.icon === 'instagram' ? (
-                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.012-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069ZM12 0C8.741 0 8.332.014 7.052.072 2.695.272.273 2.69.073 7.052.014 8.332 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.332 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.668-.072-4.948-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z" /></svg>
-                ) : (
-                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.016 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z" /></svg>
-                )}
-              </a>
-            ))
-          }
-        </div>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.1.2-.6.8-.7.9-.1.1-.3.1-.5 0-.2-.1-.9-.3-1.6-1-.6-.5-1-1.2-1.1-1.4-.1-.2 0-.3.1-.4l.4-.5c.1-.1.1-.3.2-.4 0-.1 0-.3 0-.4l-.8-1.8c-.2-.4-.4-.4-.5-.4h-.4c-.1 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.4 3.8 3.4.5.2.9.4 1.3.5.5.2 1 .1 1.4.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.2-.2-.3-.4-.4Z" /></svg>
+          <span data-i18n-text data-en="Ask us on WhatsApp" data-sw="Ulize kwenye WhatsApp">Ask us on WhatsApp</span>
+        </a>
       </div>
 
-      <!-- Link columns -->
-      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:gap-4">
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-4">
         {
-          columns.map((col) => (
-            <div class="clay-dark rounded-xl px-3.5 py-3 transition-colors duration-200 hover:border-leaf/40">
-              <h3
-                class="text-[11px] font-extrabold uppercase tracking-wider text-white"
+          groups.map((group) => (
+            <div>
+              <h2
+                class="text-xs font-bold uppercase tracking-[0.14em] text-white"
                 data-i18n
-                data-en={col.title}
-                data-sw={col.swTitle}
-              >
-                <span class="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-leaf"></span>{col.title}
-              </h3>
-              <ul class="mt-3 space-y-1.5">
-                {col.links.map((item) => (
-                  <li>
-                    <a
-                      href={item.href}
-                      class="text-[13px] text-slate-400 transition-all hover:translate-x-0.5 hover:text-leaf-soft"
-                      data-i18n
-                      data-en={item.label}
-                      data-sw={item.labelSw}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
+                data-en={group.title}
+                data-sw={group.titleSw}
+              >{group.title}</h2>
+              <ul class="mt-5 space-y-3">
+                {
+                  group.links.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        class="inline-block text-sm text-white/65 transition-colors hover:text-white"
+                        data-i18n
+                        data-en={link.label}
+                        data-sw={link.labelSw}
+                        rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        target={link.href.startsWith('http') ? '_blank' : undefined}
+                      >{link.label}</a>
+                    </li>
+                  ))
+                }
               </ul>
             </div>
           ))
@@ -153,23 +114,54 @@ const columns = [
       </div>
     </div>
 
-    <div class="clay-dark-inset mt-7 flex flex-col items-center justify-between gap-3 rounded-xl px-4 py-3 sm:flex-row">
+    <div class="mt-12 flex flex-col gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
       <p
-        class="text-xs text-slate-400"
+        class="text-xs leading-relaxed text-white/50"
         data-i18n
-        data-en="© 2026 PesaJamaa. Designed, developed &amp; deployed with purpose."
-        data-sw="© 2026 PesaJamaa. Imebuniwa, imejengwa na kusambazwa kwa madhumuni."
-      >
-        © 2026 PesaJamaa. Designed, developed &amp; deployed with purpose.
-      </p>
-      <p class="flex items-center gap-1.5 text-xs text-slate-400">
-        <svg viewBox="0 0 24 16" class="h-3 w-4 rounded-[2px]" aria-hidden="true">
-          <rect width="24" height="16" fill="#1EB53A" />
-          <path d="M0 16 L0 12 L18 0 L24 0 L24 1 L4 16 Z" fill="#000" />
-          <path d="M0 16 L0 15 L23 0 L24 0 L24 1 L1 16 Z" fill="#FCD116" />
-        </svg>
-        TZ
-      </p>
+        data-en="Built for community groups, churches, VICOBA, chamas, NGOs and schools."
+        data-sw="Imejengwa kwa vikundi vya jamii, makanisa, VICOBA, chamas, mashirika yasiyo ya faida na shule."
+      >Built for community groups, churches, VICOBA, chamas, NGOs and schools.</p>
+      <div class="flex items-center gap-2">
+        <a
+          href="https://www.instagram.com/pesajamaa/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-btn border border-white/15 text-white/70 transition-colors hover:border-accent hover:text-accent"
+          aria-label="PesaJamaa on Instagram"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+        </a>
+        <a
+          href="https://www.youtube.com/@pesajamaatanzania"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-btn border border-white/15 text-white/70 transition-colors hover:border-accent hover:text-accent"
+          aria-label="PesaJamaa on YouTube"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2c-.2-1-.9-1.7-1.9-1.9C18 5 12 5 12 5s-6 0-7.7.3c-1 .2-1.7.9-1.9 1.9C2 9 2 12 2 12s0 3 .4 4.8c.2 1 .9 1.7 1.9 1.9C6 19 12 19 12 19s6 0 7.7-.3c1-.2 1.7-.9 1.9-1.9.4-1.8.4-4.8.4-4.8s0-3-.4-4.8ZM10 15V9l5.2 3-5.2 3Z" /></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-px flex flex-col gap-4 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} PesaJamaa.</p>
+      <ul class="flex flex-wrap gap-x-5 gap-y-2">
+        {
+          legalLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="transition-colors hover:text-white"
+                data-i18n
+                data-en={link.label}
+                data-sw={link.labelSw}
+              >{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 </footer>

@@ -1,69 +1,60 @@
 ---
-/**
- * SectionTitle — eyebrow label + big heading + optional subtitle.
- * Centered by default; pass align="left" for left-aligned headers.
- */
 interface Props {
   eyebrow?: string;
-  title: string;
-  subtitle?: string;
-  align?: 'center' | 'left';
-  class?: string;
   eyebrowEn?: string;
   eyebrowSw?: string;
+  title: string;
   titleEn?: string;
   titleSw?: string;
+  subtitle?: string;
   subtitleEn?: string;
   subtitleSw?: string;
+  align?: 'center' | 'left';
+  class?: string;
 }
+
 const {
   eyebrow,
-  title,
-  subtitle,
-  align = 'center',
-  class: className = '',
   eyebrowEn,
   eyebrowSw,
+  title,
   titleEn,
   titleSw,
+  subtitle,
   subtitleEn,
   subtitleSw,
+  align = 'center',
+  class: className = '',
 } = Astro.props;
 
-const wrap = align === 'center' ? 'text-center mx-auto max-w-2xl' : 'text-left max-w-2xl';
+const wrap = align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl';
 ---
 
-<div class={`${wrap} ${className}`} data-reveal>
+<div class={`${wrap} ${className}`}>
   {
     eyebrow && (
       <p
-        class="mb-3 text-sm font-extrabold uppercase tracking-wider text-accent"
+        class="eyebrow"
         data-i18n
         data-en={eyebrowEn ?? eyebrow}
         data-sw={eyebrowSw ?? eyebrow}
-      >
-        {eyebrow}
-      </p>
+      >{eyebrow}</p>
     )
   }
   <h2
-    class="text-3xl leading-tight sm:text-4xl lg:text-[2.6rem]"
+    class="mt-3 text-3xl leading-tight tracking-tight sm:text-4xl"
     data-i18n
     data-en={titleEn ?? title}
     data-sw={titleSw ?? title}
-  >
-    <Fragment set:html={title} />
-  </h2>
+  >{title}</h2>
   {
     subtitle && (
       <p
-        class="mt-4 text-lg leading-relaxed text-muted"
+        class="mt-4 text-base leading-relaxed text-muted sm:text-lg"
         data-i18n
         data-en={subtitleEn ?? subtitle}
         data-sw={subtitleSw ?? subtitle}
-      >
-        {subtitle}
-      </p>
+      >{subtitle}</p>
     )
   }
 </div>

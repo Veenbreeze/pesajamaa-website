@@ -2,489 +2,170 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ============================================================
-   PesaJamaa — global base styles & brand CSS variables.
-   Tailwind tokens live in tailwind.config.mjs; these mirror
-   them as CSS vars for use in raw CSS / gradients.
-   ============================================================ */
-:root {
-  --primary: #34495e;
-  --primary-hover: #2a3b4d;
-  --accent: #93cbc6;
-  --accent-hover: #7fbeb6;
-  --mint: #93cbc6;
-  --leaf: #34495e;
-  --leaf-hover: #2a3b4d;
-  --leaf-soft: #e8f3f1;
-  --leaf-ink: #2a3b4d;
-  --navy: #26323f;
-  --slate: #34495e;
-  --tint: #eaf5f3;
-  --gray-bg: #f5f5f5;
-  --heading: #1e2a35;
-  --muted: #6b7280;
-
-  scroll-behavior: smooth;
-}
-
 @layer base {
   html {
-    @apply font-sans text-muted antialiased;
-    scroll-padding-top: 6rem; /* offset sticky navbar on anchor jumps */
+    @apply scroll-smooth font-sans text-muted antialiased;
+    scroll-padding-top: 5.5rem;
   }
+
   body {
-    @apply bg-white text-muted;
+    @apply bg-white text-[15px] leading-relaxed text-muted;
+    overflow-x: hidden;
   }
+
   h1,
   h2,
   h3,
   h4 {
-    @apply font-extrabold text-heading;
+    @apply font-bold text-ink;
     text-wrap: balance;
   }
+
+  p {
+    text-wrap: pretty;
+  }
+
   :focus-visible {
-    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-white rounded-sm;
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-white;
   }
-  /* Keep focus visible on dark sections too */
-  .bg-navy :focus-visible {
-    @apply ring-accent ring-offset-navy;
-  }
-  #site-header :focus-visible {
-    @apply ring-leaf ring-offset-white;
+
+  img {
+    max-width: 100%;
   }
 }
 
 @layer components {
-  /* Centered content container */
   .container-px {
     @apply mx-auto w-full max-w-container px-5 sm:px-6 lg:px-8;
   }
 
-  /* Hand-drawn marker/scribble underline for a single highlighted word */
-  .marker-underline {
-    @apply relative inline-block;
+  .section {
+    @apply py-14 sm:py-16 lg:py-20;
   }
-  .marker-underline::after {
-    content: '';
-    position: absolute;
-    left: -2%;
-    right: -2%;
-    bottom: 0.03em;
-    height: 0.42em;
-    z-index: -1;
-    background: var(--accent);
-    opacity: 0.35;
-    border-radius: 0.3em;
-    transform: rotate(-1.2deg);
-    /* soft, slightly irregular marker edge */
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24' viewBox='0 0 120 24'%3E%3Cpath d='M2 14 C 30 6, 60 20, 90 10 S 118 8, 118 14 L 118 22 C 88 20, 58 24, 28 20 S 2 22, 2 18 Z' fill='black'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24' viewBox='0 0 120 24'%3E%3Cpath d='M2 14 C 30 6, 60 20, 90 10 S 118 8, 118 14 L 118 22 C 88 20, 58 24, 28 20 S 2 22, 2 18 Z' fill='black'/%3E%3C/svg%3E");
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
+
+  .section-tight {
+    @apply py-10 sm:py-12;
   }
-}
 
-.clay-panel {
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(234, 245, 243, 0.86));
-  box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.95),
-    inset 0 -3px 8px rgba(52, 73, 94, 0.06),
-    0 20px 45px rgba(38, 50, 63, 0.1);
-  backdrop-filter: blur(10px);
-}
-
-.clay-card {
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  background: linear-gradient(145deg, #ffffff, #eef7f5);
-  box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 0.95),
-    inset 0 -3px 8px rgba(52, 73, 94, 0.07),
-    0 12px 28px rgba(38, 50, 63, 0.08);
-}
-
-.clay-tile {
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  background: linear-gradient(145deg, #ffffff, var(--tint));
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.95),
-    inset 0 -3px 8px rgba(52, 73, 94, 0.06),
-    0 8px 18px rgba(38, 50, 63, 0.06);
-}
-
-.clay-pill {
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  background: rgba(255, 255, 255, 0.82);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -2px 5px rgba(52, 73, 94, 0.06),
-    0 8px 18px rgba(38, 50, 63, 0.07);
-  backdrop-filter: blur(8px);
-}
-
-.clay-button {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    inset 0 -2px 4px rgba(38, 50, 63, 0.08),
-    0 10px 22px rgba(38, 50, 63, 0.14);
-}
-
-.clay-button-primary {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    inset 0 -2px 5px rgba(38, 50, 63, 0.12),
-    0 12px 24px rgba(52, 73, 94, 0.28);
-}
-
-.clay-dark {
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 16px 34px rgba(0, 0, 0, 0.22);
-}
-
-.clay-dark-inset {
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  background: rgba(255, 255, 255, 0.025);
-  box-shadow:
-    inset 0 2px 8px rgba(0, 0, 0, 0.3),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-}
-
-.clay-panel-leaf {
-  border-color: rgba(255, 255, 255, 0.95);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.97), rgba(230, 244, 241, 0.92));
-  box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.98),
-    inset 0 -3px 9px rgba(52, 73, 94, 0.1),
-    0 20px 45px rgba(42, 59, 77, 0.12);
-}
-
-.clay-pill-leaf {
-  border-color: rgba(52, 73, 94, 0.22);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -2px 6px rgba(52, 73, 94, 0.12),
-    0 8px 20px rgba(42, 59, 77, 0.12);
-}
-
-.clay-button-leaf {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -2px 5px rgba(42, 59, 77, 0.22),
-    0 12px 26px rgba(52, 73, 94, 0.3);
-}
-
-.clay-dots {
-  background-image: radial-gradient(rgba(147, 203, 198, 0.5) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-.leaf-dots {
-  background-image: radial-gradient(rgba(147, 203, 198, 0.55) 1px, transparent 1px);
-  background-size: 18px 18px;
-}
-
-#whatsapp-widget {
-  bottom: 5rem;
-}
-
-body.sticky-cta-visible #whatsapp-widget {
-  bottom: 8rem;
-}
-
-.clay-shadow {
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 0.9),
-    inset 0 -3px 8px rgba(52, 73, 94, 0.07),
-    0 10px 22px rgba(38, 50, 63, 0.08);
-}
-
-/* ---------- Floating "pill" navbar ---------- */
-/* The whole nav row sits in one rounded pill that hovers over the page. */
-.nav-pill {
-  border-radius: 2rem;
-  box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.95),
-    inset 0 -3px 9px rgba(52, 73, 94, 0.1),
-    0 18px 50px -14px rgba(38, 50, 63, 0.3);
-}
-
-/* Mint halo around the (slate) primary CTA — the two logo colours together. */
-.cta-glow {
-  position: relative;
-  box-shadow:
-    0 0 0 2px rgba(147, 203, 198, 1),
-    0 0 22px 3px rgba(147, 203, 198, 0.8),
-    0 0 44px 10px rgba(147, 203, 198, 0.4),
-    0 12px 24px rgba(38, 50, 63, 0.22);
-  animation: cta-pulse 2.6s ease-in-out infinite;
-}
-@keyframes cta-pulse {
-  0%,
-  100% {
-    box-shadow:
-      0 0 0 2px rgba(147, 203, 198, 0.9),
-      0 0 18px 2px rgba(147, 203, 198, 0.6),
-      0 0 36px 6px rgba(147, 203, 198, 0.28),
-      0 12px 24px rgba(38, 50, 63, 0.22);
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.14em] text-primary;
   }
-  50% {
-    box-shadow:
-      0 0 0 2px rgba(147, 203, 198, 1),
-      0 0 30px 6px rgba(147, 203, 198, 0.95),
-      0 0 58px 14px rgba(147, 203, 198, 0.5),
-      0 12px 24px rgba(38, 50, 63, 0.22);
+
+  .card {
+    @apply rounded-card border border-line bg-white shadow-card;
+  }
+
+  .panel {
+    @apply rounded-card border border-line bg-white shadow-panel;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-muted;
+  }
+
+  .nav-dropdown-panel {
+    @apply invisible absolute left-0 top-full w-56 translate-y-1 pt-2 opacity-0 transition duration-150;
+  }
+
+  .nav-dropdown[data-open='true'] .nav-dropdown-panel,
+  .nav-dropdown:hover .nav-dropdown-panel,
+  .nav-dropdown:focus-within .nav-dropdown-panel {
+    @apply visible translate-y-0 opacity-100;
+  }
+
+  .nav-dropdown[data-open='true'] svg,
+  .mobile-dropdown[data-open='true'] svg {
+    @apply rotate-180;
+  }
+
+  .mobile-dropdown-panel {
+    @apply hidden;
+  }
+
+  .mobile-dropdown[data-open='true'] .mobile-dropdown-panel {
+    @apply block;
+  }
+
+  .marquee-shell,
+  .modules-marquee {
+    @apply relative overflow-hidden;
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+
+  .marquee-track,
+  .modules-marquee-track {
+    @apply flex w-max will-change-transform;
+  }
+
+  .marquee-track-right {
+    animation: marquee-right 28s linear infinite;
+  }
+
+  .modules-marquee-track {
+    animation: marquee-left 34s linear infinite;
+  }
+
+  .marquee-shell:hover .marquee-track-right,
+  .marquee-shell:focus-within .marquee-track-right,
+  .marquee-shell:active .marquee-track-right,
+  .modules-marquee:hover .modules-marquee-track,
+  .modules-marquee:focus-within .modules-marquee-track,
+  .modules-marquee:active .modules-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee-right {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes marquee-left {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .field {
+    @apply w-full rounded-btn border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent/40;
+  }
+
+  .prose-fintech h2 {
+    @apply text-2xl font-bold text-ink sm:text-3xl;
+  }
+
+  .prose-fintech h3 {
+    @apply text-lg font-bold text-ink;
+  }
+
+  .prose-fintech p {
+    @apply leading-relaxed text-muted;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .cta-glow {
-    animation: none;
-  }
-}
-
-.clay-dark-surface {
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -3px 10px rgba(0, 0, 0, 0.22),
-    0 20px 44px rgba(0, 0, 0, 0.28);
-}
-
-/* ---------- Scroll-reveal (JS adds .is-visible via IntersectionObserver) ---------- */
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.5s ease-out,
-    transform 0.5s ease-out;
-  will-change: opacity, transform;
-}
-[data-reveal].is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-/* Stagger children when a parent is revealed */
-[data-reveal-stagger] > * {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 0.5s ease-out,
-    transform 0.5s ease-out;
-}
-[data-reveal-stagger].is-visible > * {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Live-feed row highlight when a new contribution slides in */
-.feed-row-new {
-  animation: feed-highlight 1.6s ease-out;
-}
-@keyframes feed-highlight {
-  0% {
-    background-color: rgba(147, 203, 198, 0.22);
-    transform: translateY(-8px);
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  100% {
-    background-color: transparent;
-  }
-}
-
-/* Thin, tasteful scrollbar for the live feed */
-.feed-scroll::-webkit-scrollbar {
-  width: 6px;
-}
-.feed-scroll::-webkit-scrollbar-thumb {
-  background: rgba(52, 73, 94, 0.18);
-  border-radius: 999px;
-}
-
-/* ---------- Marquee trust strip ---------- */
-.marquee-shell {
-  overflow: hidden;
-  position: relative;
-  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  gap: 0.75rem;
-  animation: marquee-scroll 28s linear infinite;
-}
-
-.marquee-item {
-  min-width: 180px;
-  flex-shrink: 0;
-}
-
-@keyframes marquee-scroll {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0);
-  }
-}
-
-/* ---------- Horizontal module carousel ---------- */
-.modules-marquee {
-  position: relative;
-  overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
-}
-
-.modules-marquee-track {
-  animation: modules-scroll 34s linear infinite;
-  will-change: transform;
-}
-
-.modules-marquee:hover .modules-marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes modules-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(calc(-50% - 0.5rem));
-  }
-}
-
-/* ---------- Self-playing app demo (phone "screen recording") ----------
-   Five screens stacked on top of each other; each fades in for its slice of
-   a shared 25s loop. The step chips beside the phone light up in sync. */
-.demo-screen {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  animation: demo-screen 25s infinite;
-}
-.demo-screen:nth-child(1) { animation-delay: 0s; }
-.demo-screen:nth-child(2) { animation-delay: 5s; }
-.demo-screen:nth-child(3) { animation-delay: 10s; }
-.demo-screen:nth-child(4) { animation-delay: 15s; }
-.demo-screen:nth-child(5) { animation-delay: 20s; }
-
-@keyframes demo-screen {
-  0% { opacity: 0; transform: translateY(10px) scale(0.99); }
-  3% { opacity: 1; transform: translateY(0) scale(1); }
-  18% { opacity: 1; transform: translateY(0) scale(1); }
-  21% { opacity: 0; transform: translateY(-8px) scale(0.99); }
-  100% { opacity: 0; }
-}
-
-/* Step chips beside the phone — highlight in sync with the screens */
-.demo-step {
-  transition: all 0.4s ease;
-  animation: demo-step 25s infinite;
-}
-.demo-step:nth-child(1) { animation-delay: 0s; }
-.demo-step:nth-child(2) { animation-delay: 2s; }
-.demo-step:nth-child(3) { animation-delay: 4s; }
-.demo-step:nth-child(4) { animation-delay: 6s; }
-.demo-step:nth-child(5) { animation-delay: 8s; }
-
-@keyframes demo-step {
-  0%, 20%, 100% {
-    background: linear-gradient(145deg, #ffffff, #eef7f5);
-    border-color: rgba(255, 255, 255, 0.9);
-    box-shadow:
-      inset 0 2px 2px rgba(255, 255, 255, 0.95),
-      inset 0 -3px 8px rgba(52, 73, 94, 0.06),
-      0 8px 18px rgba(38, 50, 63, 0.06);
-    transform: translateX(0);
-  }
-  3%, 17% {
-    background: linear-gradient(145deg, #ffffff, #e2f3f0);
-    border-color: rgba(52, 73, 94, 0.35);
-    box-shadow:
-      inset 0 2px 2px rgba(255, 255, 255, 0.95),
-      inset 0 -3px 10px rgba(52, 73, 94, 0.14),
-      0 12px 24px rgba(52, 73, 94, 0.16);
-    transform: translateX(4px);
-  }
-}
-
-/* The little mini progress bar inside the demo that fills on its screen */
-.demo-fill {
-  animation: demo-fill 5s ease-out infinite;
-  animation-delay: 10s; /* lines up with screen 3 */
-}
-@keyframes demo-fill {
-  0% { width: 8%; }
-  60%, 100% { width: 52%; }
-}
-
-/* ---------- Sticky CTA bar (slides up after scrolling past the hero) ---------- */
-#sticky-cta {
-  transform: translateY(120%);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-#sticky-cta.is-shown {
-  transform: translateY(0);
-}
-
-/* ---------- Respect reduced-motion: disable all non-essential motion ---------- */
-@media (prefers-reduced-motion: reduce) {
-  :root {
+  html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
   }
-  [data-reveal],
-  [data-reveal-stagger] > * {
-    opacity: 1 !important;
+
+  .marquee-track-right,
+  .modules-marquee-track {
+    animation: none !important;
     transform: none !important;
-  }
-  .marquee-track {
-    animation: none;
-    transform: none;
-  }
-  /* Demo: freeze on the first screen / first step, fill the bar */
-  .demo-screen {
-    animation: none;
-    opacity: 0;
-  }
-  .demo-screen:first-child {
-    opacity: 1;
-  }
-  .demo-step {
-    animation: none;
-  }
-  .demo-step:first-child {
-    background: linear-gradient(145deg, #ffffff, #e2f3f0);
-    border-color: rgba(52, 73, 94, 0.35);
-    box-shadow:
-      inset 0 2px 2px rgba(255, 255, 255, 0.95),
-      inset 0 -3px 10px rgba(52, 73, 94, 0.14),
-      0 12px 24px rgba(52, 73, 94, 0.16);
-  }
-  .demo-fill {
-    animation: none;
-    width: 52%;
-  }
-  /* Sticky CTA: still slide (short), but respect no-motion by snapping */
-  #sticky-cta {
-    transition: none;
   }
 }

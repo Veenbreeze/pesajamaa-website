@@ -19,12 +19,6 @@ export interface Card {
   href?: string;
 }
 
-export interface Stat {
-  value: string;
-  label: string;
-  labelSw: string;
-}
-
 export interface InfoPage {
   slug: string;
   eyebrow: string;
@@ -33,7 +27,6 @@ export interface InfoPage {
   titleSw: string;
   intro: string;
   introSw: string;
-  stats?: Stat[];
   sections: Section[];
   cards?: Card[];
 }

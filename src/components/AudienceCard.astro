@@ -1,25 +1,28 @@
 ---
-/**
- * AudienceCard — icon + title + one line, for "Built for every community".
- * Pass `titleSw` / `lineSw` for the language toggle.
- */
 interface Props {
   title: string;
+  titleSw: string;
   line: string;
-  titleSw?: string;
-  lineSw?: string;
+  lineSw: string;
 }
-const { title, line, titleSw, lineSw } = Astro.props;
+
+const { title, titleSw, line, lineSw } = Astro.props;
 ---
 
-<div
-  class="clay-card group flex items-start gap-4 rounded-2xl p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-lift"
->
-  <span class="clay-tile flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-primary transition-transform duration-200 group-hover:scale-110">
+<div class="card p-6">
+  <span class="flex h-10 w-10 items-center justify-center rounded-btn bg-accent-soft text-primary">
     <slot />
   </span>
-  <div>
-    <h3 class="text-base font-extrabold text-heading" data-i18n data-en={title} data-sw={titleSw ?? title}>{title}</h3>
-    <p class="mt-1 text-sm leading-relaxed text-muted" data-i18n data-en={line} data-sw={lineSw ?? line}>{line}</p>
-  </div>
+  <h3
+    class="mt-4 text-base font-bold text-ink"
+    data-i18n
+    data-en={title}
+    data-sw={titleSw}
+  >{title}</h3>
+  <p
+    class="mt-2 text-sm leading-relaxed text-muted"
+    data-i18n
+    data-en={line}
+    data-sw={lineSw}
+  >{line}</p>
 </div>

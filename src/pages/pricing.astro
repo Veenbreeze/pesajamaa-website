@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+---
+
+<BaseLayout
+  title="Pricing · PesaJamaa"
+  description="PesaJamaa plans depend on group size and SMS needs. Request a demo for current pricing details."
+>
+  <section class="border-b border-line bg-surface">
+    <div class="container-px py-12 lg:py-16">
+      <nav class="mb-6 text-xs font-semibold text-muted" aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="/" class="text-primary hover:underline" data-i18n data-en="Home" data-sw="Mwanzo">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li data-i18n data-en="Pricing" data-sw="Bei">Pricing</li>
+        </ol>
+      </nav>
+      <div class="max-w-3xl">
+        <span class="chip" data-i18n data-en="Pricing" data-sw="Bei">Pricing</span>
+        <h1 class="mt-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl" data-i18n data-en="Clear pricing after a conversation" data-sw="Bei wazi baada ya mazungumzo">Clear pricing after a conversation</h1>
+        <p class="mt-5 text-base leading-relaxed text-muted sm:text-lg" data-i18n data-en="The right plan depends on your group size, the number of users and how many SMS reminders you send. Talk to us for the current options." data-sw="Mpango sahihi hutegemea ukubwa wa kikundi, idadi ya watumiaji na kiasi cha vikumbusho vya SMS unachotuma. Zungumza nasi kwa chaguo za sasa.">The right plan depends on your group size, the number of users and how many SMS reminders you send. Talk to us for the current options.</p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a href="/contact" class="inline-flex h-11 items-center justify-center rounded-btn bg-primary px-5 text-sm font-semibold text-white hover:bg-primary-hover" data-i18n data-en="Request a demo" data-sw="Omba onyesho">Request a demo</a>
+          <a href="https://wa.me/255616524726" target="_blank" rel="noopener noreferrer" class="inline-flex h-11 items-center justify-center rounded-btn border border-primary/30 px-5 text-sm font-semibold text-primary hover:bg-accent-soft" data-i18n data-en="Ask on WhatsApp" data-sw="Uliza kwenye WhatsApp">Ask on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-px">
+      <SectionTitle
+        eyebrow="What shapes your plan"
+        eyebrowEn="What shapes your plan"
+        eyebrowSw="Kinachounda mpango wako"
+        title="Three things we will confirm"
+        titleEn="Three things we will confirm"
+        titleSw="Mambo matatu tutakayothibitisha"
+        subtitle="We will keep the recommendation simple and matched to how your group actually works."
+        subtitleEn="We will keep the recommendation simple and matched to how your group actually works."
+        subtitleSw="Tutafanya mapendekezo kuwa rahisi na kulingana na namna kikundi chako kinavyofanya kazi."
+      />
+      <div class="mt-10 grid gap-4 md:grid-cols-3">
+        {[
+          { en: 'Group size', sw: 'Ukubwa wa kikundi', bodyEn: 'How many people will be recorded and managed in the portal.', bodySw: 'Ni watu wangapi watakarekodiwa na kusimamiwa kwenye portal.' },
+          { en: 'Users & roles', sw: 'Watumiaji na majukumu', bodyEn: 'How many Admin and Super Admin accounts your team needs.', bodySw: 'Ni akaunti ngapi za Admin na Super Admin timu yako inahitaji.' },
+          { en: 'SMS volume', sw: 'Kiasi cha SMS', bodyEn: 'How many scheduled follow-ups and reminders you expect to send.', bodySw: 'Ni vikumbusho na ujumbe uliopangwa ungapi unatarajia kutuma.' },
+        ].map((item) => (
+          <article class="card p-6">
+            <h2 class="text-lg font-bold text-ink" data-i18n data-en={item.en} data-sw={item.sw}>{item.en}</h2>
+            <p class="mt-2 text-sm leading-relaxed text-muted" data-i18n data-en={item.bodyEn} data-sw={item.bodySw}>{item.bodyEn}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-line bg-surface">
+    <div class="container-px grid gap-6 lg:grid-cols-3">
+      {[
+        { en: 'Small group', sw: 'Kikundi kidogo', bodyEn: 'For teams starting with pledge records, donor details and basic SMS follow-up.', bodySw: 'Kwa timu zinazoanza na kumbukumbu za ahadi, maelezo ya wafadhili na ufuatiliaji wa msingi wa SMS.' },
+        { en: 'Growing group', sw: 'Kikundi kinachokua', bodyEn: 'For groups that need more users, pledge groups and scheduled messages.', bodySw: 'Kwa vikundi vinavyohitaji watumiaji zaidi, vikundi vya ahadi na ujumbe uliopangwa.' },
+        { en: 'Organisation', sw: 'Shirika', bodyEn: 'For teams coordinating several groups and reviewing collection reports regularly.', bodySw: 'Kwa timu zinazoratibu vikundi kadhaa na kukagua ripoti za makusanyo mara kwa mara.' },
+      ].map((plan, index) => (
+        <article class="panel flex h-full flex-col p-7">
+          <span class="text-xs font-bold uppercase tracking-wide text-primary">0{index + 1}</span>
+          <h2 class="mt-4 text-xl font-bold text-ink" data-i18n data-en={plan.en} data-sw={plan.sw}>{plan.en}</h2>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-muted" data-i18n data-en={plan.bodyEn} data-sw={plan.bodySw}>{plan.bodyEn}</p>
+          <a href="/contact" class="mt-6 text-sm font-semibold text-primary hover:underline" data-i18n data-en="Discuss this setup" data-sw="Jadili mpangilio huu">Discuss this setup</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-primary">
+    <div class="container-px py-14 text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl" data-i18n data-en="Get the current plan details" data-sw="Pata maelezo ya mpango wa sasa">Get the current plan details</h2>
+      <p class="mx-auto mt-4 max-w-xl text-sm text-white/80" data-i18n data-en="We will confirm pricing after understanding how your group works." data-sw="Tutathibitisha bei baada ya kuelewa jinsi kikundi chako kinavyofanya kazi.">We will confirm pricing after understanding how your group works.</p>
+      <a href="/contact" class="mt-7 inline-flex h-12 items-center justify-center rounded-btn bg-white px-6 text-sm font-semibold text-primary hover:bg-accent-soft" data-i18n data-en="Request a demo" data-sw="Omba onyesho">Request a demo</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { toolPages } from '../data/module-pages';
+---
+
+<BaseLayout
+  title="Tools · PesaJamaa"
+  description="Explore the PesaJamaa web portal, Android companion app, SMS tools and import preferences."
+>
+  <section class="border-b border-line bg-surface">
+    <div class="container-px py-12 lg:py-16">
+      <nav class="mb-6 text-xs font-semibold text-muted" aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="/" class="text-primary hover:underline" data-i18n data-en="Home" data-sw="Mwanzo">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li data-i18n data-en="Tools" data-sw="Zana">Tools</li>
+        </ol>
+      </nav>
+      <div class="max-w-3xl">
+        <span class="chip" data-i18n data-en="Platform" data-sw="Jukwaa">Platform</span>
+        <h1 class="mt-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl" data-i18n data-en="Portal, app and communication tools" data-sw="Portal, programu na zana za mawasiliano">Portal, app and communication tools</h1>
+        <p class="mt-5 text-base leading-relaxed text-muted sm:text-lg" data-i18n data-en="PesaJamaa combines a web portal for administrators with an Android companion app and SMS follow-up tools." data-sw="PesaJamaa inachanganya portal ya wavuti kwa wasimamizi na programu ya Android ya ziada pamoja na zana za ufuatiliaji wa SMS.">PesaJamaa combines a web portal for administrators with an Android companion app and SMS follow-up tools.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-px">
+      <div class="grid gap-4 md:grid-cols-2">
+        {toolPages.map((page) => (
+          <a href={`/tools/${page.slug}`} class="card flex h-full flex-col p-6 transition-colors hover:border-primary/30">
+            <h2 class="text-lg font-bold text-ink" data-i18n data-en={page.title} data-sw={page.titleSw}>{page.title}</h2>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-muted" data-i18n data-en={page.intro} data-sw={page.introSw}>{page.intro}</p>
+            <span class="mt-5 text-sm font-semibold text-primary" data-i18n data-en="Explore tool" data-sw="Chunguza zana">Explore tool</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,47 +1,50 @@
 ---
-/**
- * ModuleCard — a colorful rounded icon tile + label. Hover lift.
- * `icon` is a slot (inline SVG); `tint` picks the tile colour.
- * Pass `labelSw` and the bilingual description to switch content with the language toggle.
- */
 interface Props {
   label: string;
   labelSw?: string;
   description?: string;
   descriptionSw?: string;
+  status?: string;
+  statusSw?: string;
   tint?: 'blue' | 'teal' | 'navy' | 'amber' | 'violet' | 'rose';
 }
-const { label, labelSw, description, descriptionSw, tint = 'blue' } = Astro.props;
 
-const tints: Record<string, string> = {
-  blue: 'bg-tint text-primary',
-  teal: 'bg-accent/10 text-accent',
-  navy: 'bg-navy/5 text-navy',
-  amber: 'bg-amber-50 text-amber-600',
-  violet: 'bg-violet-50 text-violet-600',
-  rose: 'bg-rose-50 text-rose-600',
+const { label, labelSw, description, descriptionSw, status, statusSw, tint = 'blue' } = Astro.props;
+
+const tints: Record<NonNullable<Props['tint']>, string> = {
+  blue: 'bg-accent-soft text-primary',
+  teal: 'bg-accent/20 text-[#397F78]',
+  navy: 'bg-navy/10 text-navy',
+  amber: 'bg-amber-50 text-amber-700',
+  violet: 'bg-violet-50 text-violet-700',
+  rose: 'bg-rose-50 text-rose-700',
 };
 ---
 
-<div
-  class="clay-card group flex min-h-[220px] flex-col items-center gap-3 rounded-2xl p-5 text-center transition-all duration-200 hover:-translate-y-1 hover:shadow-lift"
->
-  <span
-    class={`clay-tile flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-110 ${tints[tint]}`}
-  >
+<div class="card flex h-full min-h-[248px] flex-col p-6">
+  <span class={`flex h-11 w-11 shrink-0 items-center justify-center rounded-btn ${tints[tint]}`}>
     <slot />
   </span>
-  <span
-    class="text-[15px] font-bold text-heading"
+  {
+    status && (
+      <span
+        class="mt-4 text-[10px] font-bold uppercase tracking-[0.12em] text-primary"
+        data-i18n
+        data-en={status}
+        data-sw={statusSw ?? status}
+      >{status}</span>
+    )
+  }
+  <h3
+    class={`${status ? 'mt-1' : 'mt-5'} text-base font-bold text-ink`}
     data-i18n
     data-en={label}
-    data-sw={labelSw ?? label}>{label}</span>
+    data-sw={labelSw ?? label}
+  >{label}</h3>
   <p
-    class="mt-auto text-[11px] leading-relaxed text-muted"
+    class="mt-2 text-sm leading-relaxed text-muted"
     data-i18n
     data-en={description ?? ''}
     data-sw={descriptionSw ?? description ?? ''}
-  >
-    {description ?? ''}
-  </p>
+  >{description ?? ''}</p>
 </div>

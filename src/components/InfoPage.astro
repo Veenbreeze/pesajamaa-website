@@ -8,139 +8,90 @@ interface Props {
 }
 
 const { page, category, categorySw } = Astro.props;
-const { title, titleSw, intro, introSw, stats, sections, cards } = page;
+const { title, titleSw, intro, introSw, sections, cards } = page;
 ---
 
-<!-- ============================= SUB-PAGE HERO ============================= -->
-<!-- Pulled up under the floating navbar so the mint wash fills behind the pill (no seam). -->
-<section class="relative -mt-[6.25rem] overflow-hidden pt-[6.25rem]">
-  <div class="clay-dots pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-tint via-white to-white"></div>
-  <div class="pointer-events-none absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full bg-primary/10 blur-3xl"></div>
-  <div class="pointer-events-none absolute -left-20 top-24 -z-10 h-72 w-72 rounded-full bg-accent/10 blur-3xl"></div>
-
-  <div class="container-px py-14 lg:py-20">
-    <nav class="mb-6 text-sm font-semibold text-muted" aria-label="Breadcrumb" data-reveal>
+<section class="relative overflow-hidden border-b border-line bg-surface">
+  <div class="container-px py-10 lg:py-14">
+    <nav class="mb-6 text-xs font-semibold text-muted" aria-label="Breadcrumb">
       <ol class="flex flex-wrap items-center gap-2">
         <li><a href="/" class="text-primary hover:underline" data-i18n data-en="Home" data-sw="Mwanzo">Home</a></li>
-        <li aria-hidden="true" class="text-slate-300">/</li>
+        <li aria-hidden="true">/</li>
         <li data-i18n data-en={category} data-sw={categorySw}>{category}</li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" data-i18n data-en={title} data-sw={titleSw}>{title}</li>
       </ol>
     </nav>
 
-    <div class="clay-panel max-w-3xl rounded-3xl p-6 sm:p-8" data-reveal>
+    <div class="max-w-3xl">
       <p
-        class="clay-pill inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-slate"
+        class="eyebrow"
         data-i18n
         data-en={page.eyebrow}
         data-sw={page.eyebrowSw}
-      >
-        <span class="h-2 w-2 rounded-full bg-accent"></span>
-        {page.eyebrow}
-      </p>
+      >{page.eyebrow}</p>
       <h1
-        class="mt-5 text-4xl font-extrabold leading-[1.1] text-heading sm:text-5xl"
+        class="mt-3 text-4xl leading-[1.12] tracking-tight sm:text-5xl"
         data-i18n
         data-en={title}
         data-sw={titleSw}
-      >
-        {title}
-      </h1>
+      >{title}</h1>
       <p
-        class="mt-5 max-w-2xl text-lg leading-relaxed text-muted"
+        class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
         data-i18n
         data-en={intro}
         data-sw={introSw}
-      >
-        {intro}
-      </p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      >{intro}</p>
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row">
         <a
           href="https://portal.pesajamaa.co.tz/register"
-          class="clay-button clay-button-primary inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-hover"
+          class="inline-flex h-11 items-center justify-center rounded-btn bg-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
           data-i18n
-          data-en="Start Free"
-          data-sw="Anza Bila Malipo"
-        >
-          Start Free
-        </a>
+          data-en="Create account"
+          data-sw="Fungua akaunti"
+        >Create account</a>
         <a
           href="/contact"
-          class="clay-button clay-pill inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-bold text-primary ring-1 ring-inset ring-primary/35 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
+          class="inline-flex h-11 items-center justify-center rounded-btn border border-primary/30 bg-white px-5 text-sm font-semibold text-primary transition-colors hover:bg-accent-soft"
           data-i18n
-          data-en="Talk to an Advisor"
-          data-sw="Zungumza na Mshauri"
-        >
-          Talk to an Advisor
-        </a>
+          data-en="Request a demo"
+          data-sw="Omba onyesho"
+        >Request a demo</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================= STATS ============================= -->
-{
-  stats && stats.length > 0 && (
-    <section class="clay-dots border-y border-slate-100 bg-gray-bg py-10">
-      <div class="container-px grid gap-8 sm:grid-cols-3" data-reveal-stagger>
-        {stats.map((stat) => (
-          <div class="clay-card rounded-2xl p-5">
-            <p class="text-3xl font-extrabold text-primary">{stat.value}</p>
-            <p
-              class="mt-1 text-sm font-semibold text-muted"
-              data-i18n
-              data-en={stat.label}
-              data-sw={stat.labelSw}
-            >
-              {stat.label}
-            </p>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-<!-- ============================= SECTIONS ============================= -->
-<section class="py-16 lg:py-20">
+<section class="section">
   <div class="container-px">
-    <div class="mx-auto max-w-4xl space-y-12">
+    <div class="mx-auto max-w-4xl space-y-5">
       {
         sections.map((section) => (
-          <article class="clay-card grid gap-5 rounded-2xl p-6 lg:grid-cols-[0.9fr_1.1fr]" data-reveal>
+          <article class="card grid gap-4 p-6 sm:p-7 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10">
             <h2
-              class="text-2xl font-extrabold leading-tight text-heading"
+              class="text-xl font-bold leading-snug sm:text-2xl"
               data-i18n
               data-en={section.heading}
               data-sw={section.headingSw}
-            >
-              {section.heading}
-            </h2>
+            >{section.heading}</h2>
             <div>
               <p
-                class="text-[17px] leading-relaxed text-muted"
+                class="text-[15px] leading-relaxed text-muted"
                 data-i18n
                 data-en={section.body}
                 data-sw={section.bodySw}
-              >
-                {section.body}
-              </p>
+              >{section.body}</p>
               {section.bullets && (
-                <ul class="mt-5 space-y-3">
+                <ul class="mt-4 space-y-2.5">
                   {section.bullets.map((bullet) => (
                     <li class="flex items-start gap-3">
-                      <span class="clay-tile mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-accent">
-                        <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-                          <path d="M4 10.5l3.5 3.5L16 5.5" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                      </span>
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                       <span
-                        class="text-[15px] font-semibold text-heading"
+                        class="text-sm text-ink"
                         data-i18n
                         data-en={bullet.en}
                         data-sw={bullet.sw}
-                      >
-                        {bullet.en}
-                      </span>
+                      >{bullet.en}</span>
                     </li>
                   ))}
                 </ul>
@@ -153,40 +104,27 @@ const { title, titleSw, intro, introSw, stats, sections, cards } = page;
   </div>
 </section>
 
-<!-- ============================= CARDS ============================= -->
 {
   cards && cards.length > 0 && (
-    <section class="bg-gray-bg py-16 lg:py-20">
+    <section class="section-tight border-t border-line bg-surface">
       <div class="container-px">
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-reveal-stagger>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((card) => {
             const Tag = card.href ? 'a' : 'div';
             return (
-              <Tag
-                class="clay-card group flex flex-col rounded-2xl p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-lift"
-                {...(card.href ? { href: card.href } : {})}
-              >
-                <span class="clay-tile flex h-11 w-11 items-center justify-center rounded-xl text-primary transition-transform duration-200 group-hover:scale-110">
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </span>
+              <Tag class="card flex h-full flex-col p-6 transition-colors hover:border-primary/30" {...(card.href ? { href: card.href } : {})}>
                 <h3
-                  class="mt-4 text-base font-extrabold text-heading"
+                  class="text-base font-bold text-ink"
                   data-i18n
                   data-en={card.title}
                   data-sw={card.titleSw}
-                >
-                  {card.title}
-                </h3>
+                >{card.title}</h3>
                 <p
                   class="mt-2 text-sm leading-relaxed text-muted"
                   data-i18n
                   data-en={card.body}
                   data-sw={card.bodySw}
-                >
-                  {card.body}
-                </p>
+                >{card.body}</p>
               </Tag>
             );
           })}
@@ -195,49 +133,3 @@ const { title, titleSw, intro, introSw, stats, sections, cards } = page;
     </section>
   )
 }
-
-<!-- ============================= FINAL CTA ============================= -->
-<section class="py-16 lg:py-20">
-  <div class="container-px">
-    <div class="clay-dark-surface relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy via-navy to-[#18222C] px-6 py-14 text-center sm:px-12" data-reveal>
-      <div class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-leaf/25 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-primary/20 blur-3xl"></div>
-      <h2
-        class="mx-auto max-w-2xl text-3xl font-extrabold text-white sm:text-4xl"
-        data-i18n
-        data-en="Bring your group’s finances together"
-        data-sw="Leta fedha za kikundi chako pamoja"
-      >
-        Bring your group’s finances together
-      </h2>
-      <p
-        class="mx-auto mt-4 max-w-xl text-lg text-slate-300"
-        data-i18n
-        data-en="Join the communities across Tanzania running pledges, savings and events on one transparent platform."
-        data-sw="Jiunge na jamii kote Tanzania zinazotumia ahadi, akiba na matukio kwenye jukwaa moja la uwazi."
-      >
-        Join the communities across Tanzania running pledges, savings and events on one transparent platform.
-      </p>
-      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <a
-          href="https://portal.pesajamaa.co.tz/register"
-          class="clay-button clay-button-primary inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-hover"
-          data-i18n
-          data-en="Start Free"
-          data-sw="Anza Bila Malipo"
-        >
-          Start Free
-        </a>
-        <a
-          href="/contact"
-          class="clay-button clay-pill inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-bold text-navy transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
-          data-i18n
-          data-en="Talk to an Advisor"
-          data-sw="Zungumza na Mshauri"
-        >
-          Talk to an Advisor
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
