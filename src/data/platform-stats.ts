@@ -9,8 +9,8 @@ export const platformStats = {
   asOf: null as string | null,
   source: null as string | null,
   items: [
-    { id: 'total-users', displayValue: '1000+', available: false },
-    { id: 'total-collected', displayValue: 'TZS 30.1M+', available: false },
-    { id: 'trusted-groups', displayValue: '30+', available: false },
+    { id: 'total-users', displayValue: '—', available: false },
+    { id: 'total-collected', displayValue: 'TZS —', available: false },
+    { id: 'trusted-groups', displayValue: '—', available: false },
   ] satisfies PlatformStatistic[],
 };
