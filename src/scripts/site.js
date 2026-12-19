@@ -163,6 +163,126 @@ const initDropdowns = () => {
   });
 };
 
+const initHeaderScroll = () => {
+  const header = document.getElementById('site-header');
+  if (!header) return;
+
+  const update = () => header.setAttribute('data-scrolled', String(window.scrollY > 12));
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+};
+
+const getSeasonState = (date) => {
+  const year = date.getFullYear();
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+
+  if (month === 12 && day >= 19 && day <= 26 && year === 2026) return 'christmas';
+  if (month === 12 && day >= 27 && day <= 30 && year === 2026) return 'transition';
+  if ((month === 12 && day === 31 && year === 2026) || (month === 1 && day >= 1 && day <= 7 && year === 2027)) return 'newyear';
+  return '';
+};
+
+const startFireworks = (canvas) => {
+  if (!canvas) return () => {};
+  const context = canvas.getContext('2d');
+  if (!context) return () => {};
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const particles = [];
+  let frame = 0;
+  let lastBurst = 0;
+  let running = true;
+  let width = 0;
+  let height = 0;
+
+  const resize = () => {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    canvas.width = Math.max(1, Math.floor(width * ratio));
+    canvas.height = Math.max(1, Math.floor(height * ratio));
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  };
+
+  const burst = () => {
+    const x = width * (0.25 + Math.random() * 0.5);
+    const y = height * (0.16 + Math.random() * 0.24);
+    const color = ['#d6a84b', '#ffe7a3', '#93cbc6'][Math.floor(Math.random() * 3)];
+    for (let index = 0; index < 24; index += 1) {
+      const angle = (Math.PI * 2 * index) / 24;
+      const speed = 0.8 + Math.random() * 1.8;
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        color,
+      });
+    }
+  };
+
+  const draw = (timestamp) => {
+    if (!running) return;
+    frame = window.requestAnimationFrame(draw);
+    context.clearRect(0, 0, width, height);
+
+    if (!reduceMotion && timestamp - lastBurst > 5200 && particles.length === 0) {
+      burst();
+      lastBurst = timestamp;
+    }
+
+    for (let index = particles.length - 1; index >= 0; index -= 1) {
+      const particle = particles[index];
+      particle.x += particle.vx;
+      particle.y += particle.vy;
+      particle.vy += 0.025;
+      particle.life -= 0.012;
+      if (particle.life <= 0) {
+        particles.splice(index, 1);
+        continue;
+      }
+      context.globalAlpha = particle.life;
+      context.fillStyle = particle.color;
+      context.beginPath();
+      context.arc(particle.x, particle.y, 1.6, 0, Math.PI * 2);
+      context.fill();
+    }
+    context.globalAlpha = 1;
+  };
+
+  resize();
+  burst();
+  frame = window.requestAnimationFrame(draw);
+  window.addEventListener('resize', resize);
+
+  return () => {
+    running = false;
+    window.cancelAnimationFrame(frame);
+    window.removeEventListener('resize', resize);
+    context.clearRect(0, 0, width, height);
+  };
+};
+
+const initSeasonalHero = () => {
+  const hero = document.getElementById('seasonal-hero');
+  if (!hero) return;
+
+  const state = getSeasonState(new Date());
+  if (!state) {
+    hero.remove();
+    return;
+  }
+
+  document.documentElement.setAttribute('data-season-state', state);
+  hero.hidden = false;
+  hero.setAttribute('data-state', state);
+
+  const stopFireworks = state === 'newyear' ? startFireworks(hero.querySelector('.seasonal-fireworks')) : () => {};
+  window.addEventListener('pagehide', stopFireworks, { once: true });
+};
+
 const initQuestionPopup = () => {
   const popup = document.querySelector('[data-question-popup]');
   if (!popup) return;
@@ -201,8 +321,10 @@ const initQuestionPopup = () => {
 
 const init = () => {
   initLanguage();
+  initHeaderScroll();
   initMenu();
   initDropdowns();
+  initSeasonalHero();
   initQuestionPopup();
 };
 

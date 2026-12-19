@@ -74,9 +74,9 @@ const menus = [
 ];
 ---
 
-<header id="site-header" class="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur-sm">
+<header id="site-header" class="site-header sticky top-0 z-50" data-scrolled="false">
   <nav
-    class="container-px flex h-[68px] items-center justify-between gap-6"
+    class="site-nav container-px flex items-center justify-between gap-6"
     aria-label={uiText.primaryNav.en}
     data-i18n-aria
     data-aria-en={uiText.primaryNav.en}
@@ -95,7 +95,7 @@ const menus = [
         alt={uiText.logoAlt.en}
         width="124"
         height="44"
-        class="h-9 w-auto"
+        class="site-logo h-9 w-auto"
         data-i18n-alt
         data-alt-en={uiText.logoAlt.en}
         data-alt-sw={uiText.logoAlt.sw}
@@ -111,7 +111,7 @@ const menus = [
               data-dropdown-toggle
               aria-expanded="false"
               aria-controls={`desktop-menu-${menu.id}`}
-              class="inline-flex items-center gap-1 text-sm font-semibold text-ink/80 transition-colors hover:text-primary"
+              class="nav-link inline-flex items-center gap-1 text-sm font-semibold text-ink/80 transition-colors hover:text-primary"
               data-i18n
               data-en={menu.label}
               data-sw={menu.labelSw}
@@ -140,14 +140,14 @@ const menus = [
       <LanguageSelector />
       <a
         href="/contact"
-        class="inline-flex h-10 items-center justify-center rounded-btn border border-primary/30 px-4 text-sm font-semibold text-primary transition-colors hover:bg-accent-soft"
+        class="header-cta header-cta-secondary inline-flex h-10 items-center justify-center rounded-btn border border-primary/30 px-4 text-sm font-semibold text-primary transition-all hover:bg-accent-soft"
         data-i18n
         data-en="Talk to advisor"
         data-sw="Zungumza na mshauri"
       >Talk to advisor</a>
       <a
         href="https://portal.pesajamaa.co.tz/register"
-        class="inline-flex h-10 items-center justify-center rounded-btn bg-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+        class="header-cta inline-flex h-10 items-center justify-center rounded-btn bg-primary px-4 text-sm font-semibold text-white transition-all hover:bg-primary-hover hover:shadow-card"
         data-i18n
         data-en="Create account"
         data-sw="Fungua akaunti"
@@ -159,7 +159,7 @@ const menus = [
       <button
         type="button"
         id="menu-toggle"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-btn border border-line text-ink"
+        class="menu-toggle inline-flex h-10 w-10 items-center justify-center rounded-btn border border-line text-ink transition-all"
         aria-label={uiText.openMenu.en}
         data-aria-open-en={uiText.openMenu.en}
         data-aria-open-sw={uiText.openMenu.sw}
@@ -175,7 +175,7 @@ const menus = [
     </div>
   </nav>
 
-  <div id="mobile-menu" class="hidden border-t border-line bg-white lg:hidden">
+  <div id="mobile-menu" class="mobile-menu hidden border-t border-line bg-white/98 shadow-card backdrop-blur-xl lg:hidden">
     <div class="container-px py-4">
       <ul class="divide-y divide-line">
         {

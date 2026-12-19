@@ -164,6 +164,308 @@
   .prose-fintech p {
     @apply leading-relaxed text-muted;
   }
+
+  .site-header {
+    border-bottom: 1px solid rgba(227, 232, 236, 0.7);
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(18px) saturate(1.35);
+    -webkit-backdrop-filter: blur(18px) saturate(1.35);
+    box-shadow: 0 8px 30px rgba(22, 35, 46, 0.05);
+    transition: background-color 320ms ease, box-shadow 320ms ease, border-color 320ms ease;
+  }
+
+  html[data-season-state='christmas'] .site-header,
+  html[data-season-state='transition'] .site-header,
+  html[data-season-state='newyear'] .site-header {
+    border-bottom-color: rgba(214, 168, 75, 0.3);
+    background: rgba(13, 27, 43, 0.78);
+  }
+
+  .site-header[data-scrolled='true'] {
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 10px 36px rgba(22, 35, 46, 0.1);
+  }
+
+  html[data-season-state='christmas'] .site-header[data-scrolled='true'],
+  html[data-season-state='transition'] .site-header[data-scrolled='true'],
+  html[data-season-state='newyear'] .site-header[data-scrolled='true'] {
+    background: rgba(13, 27, 43, 0.9);
+  }
+
+  .site-nav {
+    height: 80px;
+    transition: height 320ms ease;
+  }
+
+  .site-header[data-scrolled='true'] .site-nav {
+    height: 64px;
+  }
+
+  .site-logo {
+    height: 40px;
+    transition: height 320ms ease, filter 320ms ease;
+  }
+
+  .site-header[data-scrolled='true'] .site-logo {
+    height: 34px;
+  }
+
+  html[data-season-state='christmas'] .site-logo,
+  html[data-season-state='transition'] .site-logo,
+  html[data-season-state='newyear'] .site-logo {
+    filter: brightness(0) invert(1);
+  }
+
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: -6px;
+    left: 0;
+    height: 2px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #d6a84b, #ffe7a3);
+    content: '';
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 250ms ease;
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after,
+  [data-open='true'] > .nav-link::after {
+    transform: scaleX(1);
+  }
+
+  html[data-season-state='christmas'] .nav-link,
+  html[data-season-state='transition'] .nav-link,
+  html[data-season-state='newyear'] .nav-link {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  html[data-season-state='christmas'] .nav-link:hover,
+  html[data-season-state='transition'] .nav-link:hover,
+  html[data-season-state='newyear'] .nav-link:hover {
+    color: #ffe7a3;
+  }
+
+  html[data-season-state='christmas'] .nav-dropdown-panel > div,
+  html[data-season-state='transition'] .nav-dropdown-panel > div,
+  html[data-season-state='newyear'] .nav-dropdown-panel > div {
+    background: rgba(255, 255, 255, 0.97);
+  }
+
+  .header-cta {
+    transform: translateZ(0);
+  }
+
+  .header-cta:hover {
+    transform: translateY(-1px);
+  }
+
+  html[data-season-state='christmas'] .header-cta-secondary,
+  html[data-season-state='transition'] .header-cta-secondary,
+  html[data-season-state='newyear'] .header-cta-secondary {
+    border-color: rgba(255, 231, 163, 0.55);
+    color: #ffe7a3;
+  }
+
+  html[data-season-state='christmas'] .header-cta-secondary:hover,
+  html[data-season-state='transition'] .header-cta-secondary:hover,
+  html[data-season-state='newyear'] .header-cta-secondary:hover {
+    background: rgba(255, 231, 163, 0.12);
+  }
+
+  html[data-season-state='christmas'] .language-option,
+  html[data-season-state='transition'] .language-option,
+  html[data-season-state='newyear'] .language-option {
+    color: #16232e;
+  }
+
+  .menu-toggle svg {
+    transition: transform 240ms ease;
+  }
+
+  .menu-toggle[aria-expanded='true'] svg {
+    transform: rotate(90deg);
+  }
+
+  .mobile-menu {
+    transition: opacity 240ms ease, transform 240ms ease;
+  }
+
+  .mobile-menu:not(.hidden) {
+    animation: mobile-menu-in 240ms ease both;
+  }
+
+  @keyframes mobile-menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .seasonal-hero {
+    color: #fff;
+  }
+
+  .seasonal-hero-image {
+    object-position: center 46%;
+    filter: saturate(1.1) contrast(1.04);
+  }
+
+  @media (max-width: 640px) {
+    .seasonal-hero-image {
+      object-position: 58% center;
+    }
+  }
+
+  .seasonal-overlay {
+    background:
+      radial-gradient(circle at 50% 38%, rgba(19, 34, 53, 0.34), rgba(6, 16, 28, 0.78) 78%),
+      linear-gradient(180deg, rgba(6, 16, 28, 0.74), rgba(9, 24, 40, 0.88) 55%, rgba(6, 16, 28, 0.94));
+  }
+
+  html[data-season-state='newyear'] .seasonal-overlay {
+    background:
+      radial-gradient(circle at 70% 24%, rgba(214, 168, 75, 0.2), transparent 38%),
+      radial-gradient(circle at 50% 42%, rgba(19, 34, 53, 0.3), rgba(4, 13, 24, 0.8) 78%),
+      linear-gradient(180deg, rgba(4, 13, 24, 0.78), rgba(8, 23, 39, 0.9) 55%, rgba(4, 13, 24, 0.95));
+  }
+
+  .seasonal-lights,
+  .seasonal-gold,
+  .seasonal-snow,
+  .seasonal-fireworks {
+    pointer-events: none;
+  }
+
+  .seasonal-lights span {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: var(--color);
+    box-shadow: 0 0 12px 4px var(--color);
+    opacity: 0.75;
+    animation: seasonal-glow 3.6s ease-in-out var(--delay) infinite;
+  }
+
+  @keyframes seasonal-glow {
+    0%, 100% { opacity: 0.25; transform: scale(0.8); }
+    50% { opacity: 0.95; transform: scale(1.25); }
+  }
+
+  .seasonal-gold span {
+    position: absolute;
+    top: -4%;
+    left: var(--x);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 9999px;
+    background: #ffe7a3;
+    box-shadow: 0 0 10px rgba(255, 231, 163, 0.85);
+    opacity: 0.6;
+    animation: seasonal-gold-fall var(--dur) linear var(--delay) infinite;
+  }
+
+  @keyframes seasonal-gold-fall {
+    from { transform: translate3d(0, -10%, 0); }
+    to { transform: translate3d(8px, 110vh, 0); }
+  }
+
+  .seasonal-snow span {
+    position: absolute;
+    top: -8%;
+    left: var(--x);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
+    opacity: var(--opacity);
+    animation: seasonal-snowfall var(--dur) linear var(--delay) infinite;
+    will-change: transform;
+  }
+
+  @keyframes seasonal-snowfall {
+    from { transform: translate3d(0, -10%, 0); }
+    to { transform: translate3d(var(--drift), 115vh, 0); }
+  }
+
+  .seasonal-eyebrow,
+  .seasonal-title,
+  .seasonal-subtitle,
+  .seasonal-description,
+  .seasonal-tags {
+    animation: seasonal-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .seasonal-title { animation-delay: 90ms; }
+  .seasonal-subtitle { animation-delay: 180ms; }
+  .seasonal-description { animation-delay: 270ms; }
+  .seasonal-tags { animation-delay: 360ms; }
+
+  @keyframes seasonal-rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .seasonal-eyebrow {
+    display: inline-flex;
+    padding: 7px 14px;
+    border: 1px solid rgba(255, 231, 163, 0.5);
+    border-radius: 9999px;
+    background: rgba(6, 16, 28, 0.4);
+    color: #ffe7a3;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+  }
+
+  .seasonal-title {
+    margin-top: 22px;
+    font-size: clamp(2.35rem, 7vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    color: #fff;
+    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  .seasonal-subtitle {
+    margin-top: 18px;
+    color: #ffe7a3;
+    font-size: clamp(1.05rem, 3vw, 1.45rem);
+    font-weight: 700;
+  }
+
+  .seasonal-description {
+    max-width: 42rem;
+    margin: 16px auto 0;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .seasonal-tags {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -180,7 +482,15 @@
   }
 
   .marquee-track-right,
-  .modules-marquee-track {
+  .modules-marquee-track,
+  .seasonal-lights span,
+  .seasonal-gold span,
+  .seasonal-snow span,
+  .seasonal-eyebrow,
+  .seasonal-title,
+  .seasonal-subtitle,
+  .seasonal-description,
+  .seasonal-tags {
     animation: none !important;
     transform: none !important;
   }
