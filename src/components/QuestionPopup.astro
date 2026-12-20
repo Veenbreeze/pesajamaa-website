@@ -7,7 +7,8 @@ const whatsappUrl = 'https://wa.me/255616524726';
 <aside
   id="question-popup"
   data-question-popup
-  class="fixed bottom-24 left-5 right-5 z-[60] hidden rounded-card border border-line bg-white p-5 shadow-panel sm:left-auto sm:right-5 sm:w-[22rem]"
+  data-seasonal="false"
+  class="fixed bottom-24 left-4 right-4 z-[60] hidden rounded-[16px] border border-[#d6a84b]/35 bg-white/96 p-4 shadow-[0_18px_44px_rgba(22,35,46,0.16)] backdrop-blur-sm sm:left-auto sm:right-5 sm:w-[21rem]"
   aria-label={uiText.quickQuestion.en}
   data-i18n-aria
   data-aria-en={uiText.quickQuestion.en}
@@ -24,10 +25,17 @@ const whatsappUrl = 'https://wa.me/255616524726';
   >
     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18" /></svg>
   </button>
-  <p class="text-xs font-bold uppercase tracking-[0.14em] text-primary" data-i18n data-en="Quick question" data-sw="Swali la haraka">Quick question</p>
-  <h2 class="mt-2 text-lg font-bold text-ink" data-i18n data-en="Need help choosing?" data-sw="Unahitaji msaada wa kuchagua?">Need help choosing?</h2>
+  <p class="pr-8 text-[11px] font-bold uppercase tracking-[0.14em] text-primary" data-i18n data-en="Season's greetings" data-sw="Salamu za msimu">Season's greetings</p>
+  <div class="mt-2" data-popup-seasonal-label>
+    <span class="inline-flex items-center rounded-full border border-[#d6a84b]/45 bg-[#fff8e8] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#8a5a10]" data-i18n data-en="2026 - 2027" data-sw="2026 - 2027">2026 - 2027</span>
+  </div>
+  <h2 class="mt-2 text-base font-bold text-ink" data-i18n data-en="Merry Christmas &amp; Happy New Year 2027" data-sw="Krismasi Njema na Mwaka Mpya 2027">Merry Christmas &amp; Happy New Year 2027</h2>
+  <div class="mt-2" data-popup-seasonal-copy>
+    <p class="text-sm leading-relaxed text-muted" data-i18n data-en="We appreciate every PesaJamaa user and community. Thank you for trusting us to help manage contributions, fundraising, savings and payments." data-sw="Tunawashukuru watumiaji na jamii zote za PesaJamaa. Asante kwa kutuamini kusaidia kusimamia michango, uchangishaji, akiba na malipo.">We appreciate every PesaJamaa user and community. Thank you for trusting us to help manage contributions, fundraising, savings and payments.</p>
+  </div>
   <p
-    class="mt-2 text-sm leading-relaxed text-muted"
+    class="mt-2 hidden text-sm leading-relaxed text-muted"
+    data-popup-default-copy
     data-i18n
     data-en="Ask us about pledges, SMS follow-up or the Android app, or read the quick answers first."
     data-sw="Tulize kuhusu ahadi, ufuatiliaji wa SMS au programu ya Android, au soma majibu ya haraka kwanza."

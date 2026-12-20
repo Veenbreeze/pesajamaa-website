@@ -11,6 +11,7 @@ interface Props {
   subtitleSw?: string;
   align?: 'center' | 'left';
   class?: string;
+  tone?: 'default' | 'band';
 }
 
 const {
@@ -25,9 +26,11 @@ const {
   subtitleSw,
   align = 'center',
   class: className = '',
+  tone = 'default',
 } = Astro.props;
 
 const wrap = align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl';
+const subtitleClass = tone === 'band' ? 'mt-4 text-base leading-relaxed text-white/80 sm:text-lg' : 'mt-4 text-base leading-relaxed text-muted sm:text-lg';
 ---
 
 <div class={`${wrap} ${className}`}>
@@ -50,7 +53,7 @@ const wrap = align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl';
   {
     subtitle && (
       <p
-        class="mt-4 text-base leading-relaxed text-muted sm:text-lg"
+        class={subtitleClass}
         data-i18n
         data-en={subtitleEn ?? subtitle}
         data-sw={subtitleSw ?? subtitle}

@@ -1,68 +1,96 @@
 ---
 import { uiText } from '../data/ui-text';
+import LanguageSelector from './LanguageSelector.astro';
 
 const year = new Date().getFullYear();
 
 const groups = [
   {
-    title: 'Explore',
-    titleSw: 'Chunguza',
-    links: [
-      { label: 'Home', labelSw: 'Mwanzo', href: '/' },
-      { label: 'Features', labelSw: 'Vipengele', href: '/features' },
-      { label: 'Solutions', labelSw: 'Suluhisho', href: '/solutions' },
-      { label: 'Pricing', labelSw: 'Bei', href: '/pricing' },
-      { label: 'How it works', labelSw: 'Jinsi inavyofanya kazi', href: '/how-it-works' },
-    ],
-  },
-  {
     title: 'Platform',
     titleSw: 'Jukwaa',
     links: [
+      { label: 'Collections', labelSw: 'Makusanyo', href: '/features/reports' },
       { label: 'Pledges', labelSw: 'Ahadi', href: '/features/pledges' },
-      { label: 'Bulk SMS', labelSw: 'SMS za wingi', href: '/features/bulk-sms' },
-      { label: 'Reports', labelSw: 'Ripoti', href: '/features/reports' },
-      { label: 'Web portal', labelSw: 'Portal ya wavuti', href: '/tools/web-portal' },
-      { label: 'Android app', labelSw: 'Programu ya Android', href: '/tools/android-app' },
+      { label: 'Fundraising', labelSw: 'Uchangishaji', href: '/features/live-pledging' },
+      { label: 'VICOBA', labelSw: 'VICOBA', href: '/solutions/vicoba-chamas' },
+      { label: 'Payments', labelSw: 'Malipo', href: '/features/pledges' },
+      { label: 'Member Management', labelSw: 'Usimamizi wa Wanachama', href: '/features/users' },
     ],
   },
   {
     title: 'Resources',
     titleSw: 'Rasilimali',
     links: [
-      { label: 'Help centre', labelSw: 'Kituo cha msaada', href: '/help-center' },
+      { label: 'Help Center', labelSw: 'Kituo cha Msaada', href: '/help-center' },
+      { label: 'FAQs', labelSw: 'Maswali ya Mara kwa Mara', href: '/#faq' },
       { label: 'Guides', labelSw: 'Miongozo', href: '/guides' },
-      { label: 'Insights', labelSw: 'Maarifa', href: '/insights' },
-      { label: 'Partners', labelSw: 'Washirika', href: '/partners' },
+      { label: 'Support', labelSw: 'Msaada', href: '/contact' },
     ],
   },
   {
     title: 'Company',
     titleSw: 'Kampuni',
     links: [
-      { label: 'About', labelSw: 'Kuhusu', href: '/about' },
-      { label: 'Careers', labelSw: 'Kazi', href: '/careers' },
-      { label: 'Contact', labelSw: 'Wasiliana', href: '/contact' },
-      { label: 'Create account', labelSw: 'Fungua akaunti', href: 'https://portal.pesajamaa.co.tz/register' },
+      { label: 'About PesaJamaa', labelSw: 'Kuhusu PesaJamaa', href: '/about' },
+      { label: 'Our Solutions', labelSw: 'Suluhisho Zetu', href: '/solutions' },
+      { label: 'Contact Us', labelSw: 'Wasiliana Nasi', href: '/contact' },
     ],
   },
 ];
 
+const connectLinks = [
+  { label: 'WhatsApp', labelSw: 'WhatsApp', href: 'https://wa.me/255616524726', icon: 'whatsapp' },
+  { label: 'Instagram', labelSw: 'Instagram', href: 'https://www.instagram.com/pesajamaa/', icon: 'instagram' },
+  { label: 'YouTube', labelSw: 'YouTube', href: 'https://www.youtube.com/@pesajamaatanzania', icon: 'youtube' },
+];
+
 const legalLinks = [
-  { label: 'Privacy', labelSw: 'Faragha', href: '/legal/privacy' },
-  { label: 'Terms', labelSw: 'Masharti', href: '/legal/terms' },
+  { label: 'Privacy Policy', labelSw: 'Sera ya Faragha', href: '/legal/privacy' },
+  { label: 'Terms and Conditions', labelSw: 'Masharti na Vigezo', href: '/legal/terms' },
   { label: 'Security', labelSw: 'Usalama', href: '/legal/security' },
   { label: 'Cookie notes', labelSw: 'Maelezo ya vidakuzi', href: '/legal/cookies' },
 ];
+
+const trustItems = [
+  {
+    en: 'Financial record management',
+    sw: 'Usimamizi wa kumbukumbu za kifedha',
+    icon: '<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-9Z"/><path d="M8 9h8M8 13h5"/>',
+  },
+  {
+    en: 'Community collaboration',
+    sw: 'Ushirikiano wa jamii',
+    icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  },
+  {
+    en: 'Accountability',
+    sw: 'Uwajibikaji',
+    icon: '<path d="M12 3 20 6v5c0 5.25-3.4 8.45-8 10-4.6-1.55-8-4.75-8-10V6l8-3Z"/><path d="m9 12 2 2 4-5"/>',
+  },
+  {
+    en: 'Organized contributions',
+    sw: 'Michango iliyopangwa',
+    icon: '<path d="M3 7h18M5 7l1 12h12l1-12"/><path d="M9 11h6M9 15h4"/>',
+  },
+];
 ---
 
-<footer class="border-t border-white/10 bg-ink text-white/70">
-  <div class="container-px py-14 lg:py-16">
-    <div class="grid gap-12 lg:grid-cols-[1.25fr_2.75fr] lg:gap-16">
-      <div class="max-w-sm">
+<footer class="site-footer" aria-label="Footer">
+  <div class="footer-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none" fill="currentColor">
+      <path d="M0,0 L1440,0 L1440,14 C1415,10 1380,8 1340,10 C1220,18 1080,48 920,50 C760,52 620,20 420,10 C260,2 120,16 0,34 Z"></path>
+    </svg>
+  </div>
+
+  <div class="footer-glow footer-glow-a" aria-hidden="true"></div>
+  <div class="footer-glow footer-glow-b" aria-hidden="true"></div>
+
+  <div class="container-px footer-main">
+    <div class="footer-grid">
+      <div class="footer-brand">
         <a
           href="/"
-          class="inline-flex rounded-btn bg-white p-2"
+          class="footer-logo-link"
           aria-label={uiText.home.en}
           data-i18n-aria
           data-aria-en={uiText.home.en}
@@ -71,121 +99,145 @@ const legalLinks = [
           <img
             src="/pesajamaa-logo.svg"
             alt={uiText.logoAlt.en}
-            width="132"
-            height="46"
-            class="h-9 w-auto"
+            width="140"
+            height="48"
+            class="footer-logo"
+            loading="lazy"
+            decoding="async"
             data-i18n-alt
             data-alt-en={uiText.logoAlt.en}
             data-alt-sw={uiText.logoAlt.sw}
           />
         </a>
+        <p class="footer-brand-name">PesaJamaa</p>
         <p
-          class="mt-5 text-sm leading-relaxed text-white/65"
+          class="footer-description"
           data-i18n
-          data-en="PesaJamaa brings pledges, donors, SMS follow-up and collection reports into one web portal, with a companion Android app."
-          data-sw="PesaJamaa inakusanya ahadi, wafadhili, ufuatiliaji wa SMS na ripoti za makusanyo kwenye portal moja ya wavuti, pamoja na programu ya Android inayosaidia."
-        >PesaJamaa brings pledges, donors, SMS follow-up and collection reports into one web portal, with a companion Android app.</p>
-        <a
-          href="https://wa.me/255616524726"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-btn bg-accent px-5 text-sm font-bold text-ink transition-colors hover:bg-white"
+          data-en="Empowering communities through smarter financial management."
+          data-sw="Kuwawezesha jamii kupitia usimamizi bora wa kifedha."
+        >Empowering communities through smarter financial management.</p>
+        <p
+          class="footer-tagline"
           data-i18n
-          data-en="Ask on WhatsApp"
-          data-sw="Uliza kupitia WhatsApp"
-        >
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.1.2-.6.8-.7.9-.1.1-.3.1-.5 0-.2-.1-.9-.3-1.6-1-.6-.5-1-1.2-1.1-1.4-.1-.2 0-.3.1-.4l.4-.5c.1-.1.1-.3.2-.4 0-.1 0-.3 0-.4l-.8-1.8c-.2-.4-.4-.4-.5-.4h-.4c-.1 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.4 3.8 3.4.5.2.9.4 1.3.5.5.2 1 .1 1.4.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.2-.2-.3-.4-.4Z" /></svg>
-          <span data-i18n-text data-en="Ask on WhatsApp" data-sw="Uliza kupitia WhatsApp">Ask on WhatsApp</span>
-        </a>
+          data-en="Stronger Communities. Smarter Finances."
+          data-sw="Jamii Imara. Fedha Mahiri."
+        >Stronger Communities. Smarter Finances.</p>
+
+        <div class="footer-socials" aria-label="Social media">
+          {connectLinks.map((item) => (
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-social-btn"
+              aria-label={item.label}
+              data-i18n-aria
+              data-aria-en={item.label}
+              data-aria-sw={item.labelSw}
+            >
+              {item.icon === 'whatsapp' && (
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.1.2-.6.8-.7.9-.1.1-.3.1-.5 0-.2-.1-.9-.3-1.6-1-.6-.5-1-1.2-1.1-1.4-.1-.2 0-.3.1-.4l.4-.5c.1-.1.1-.3.2-.4 0-.1 0-.3 0-.4l-.8-1.8c-.2-.4-.4-.4-.5-.4h-.4c-.1 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.4 3.8 3.4.5.2.9.4 1.3.5.5.2 1 .1 1.4.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.2-.2-.3-.4-.4Z" /></svg>
+              )}
+              {item.icon === 'instagram' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+              )}
+              {item.icon === 'youtube' && (
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2c-.2-1-.9-1.7-1.9-1.9C18 5 12 5 12 5s-6 0-7.7.3c-1 .2-1.7.9-1.9 1.9C2 9 2 12 2 12s0 3 .4 4.8c.2 1 .9 1.7 1.9 1.9C6 19 12 19 12 19s6 0 7.7-.3c1-.2 1.7-.9 1.9-1.9.4-1.8.4-4.8.4-4.8s0-3-.4-4.8ZM10 15V9l5.2 3-5.2 3Z" /></svg>
+              )}
+            </a>
+          ))}
+        </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-8 sm:grid-cols-4">
-        {
-          groups.map((group) => (
-            <div>
-              <h2
-                class="text-xs font-bold uppercase tracking-[0.14em] text-white"
-                data-i18n
-                data-en={group.title}
-                data-sw={group.titleSw}
-              >{group.title}</h2>
-              <ul class="mt-5 space-y-3">
-                {
-                  group.links.map((link) => (
-                    <li>
-                      <a
-                        href={link.href}
-                        class="inline-block text-sm text-white/65 transition-colors hover:text-white"
-                        data-i18n
-                        data-en={link.label}
-                        data-sw={link.labelSw}
-                        rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                        target={link.href.startsWith('http') ? '_blank' : undefined}
-                      >{link.label}</a>
-                    </li>
-                  ))
-                }
-              </ul>
-            </div>
-          ))
-        }
+      <div class="footer-navs">
+        {groups.map((group) => (
+          <div>
+            <h2 class="footer-heading" data-i18n data-en={group.title} data-sw={group.titleSw}>{group.title}</h2>
+            <ul class="footer-links">
+              {group.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="footer-link"
+                    data-i18n
+                    data-en={link.label}
+                    data-sw={link.labelSw}
+                  >{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        <div>
+          <h2 class="footer-heading" data-i18n data-en="Connect With Us" data-sw="Ungana Nasi">Connect With Us</h2>
+          <ul class="footer-links">
+            {connectLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="footer-link footer-link-connect"
+                >
+                  <span class="footer-link-icon" aria-hidden="true">
+                    {item.icon === 'whatsapp' && <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.1.2-.6.8-.7.9-.1.1-.3.1-.5 0-.2-.1-.9-.3-1.6-1-.6-.5-1-1.2-1.1-1.4-.1-.2 0-.3.1-.4l.4-.5c.1-.1.1-.3.2-.4 0-.1 0-.3 0-.4l-.8-1.8c-.2-.4-.4-.4-.5-.4h-.4c-.1 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.4 3.8 3.4.5.2.9.4 1.3.5.5.2 1 .1 1.4.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.2-.2-.3-.4-.4Z" /></svg>}
+                    {item.icon === 'instagram' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>}
+                    {item.icon === 'youtube' && <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2c-.2-1-.9-1.7-1.9-1.9C18 5 12 5 12 5s-6 0-7.7.3c-1 .2-1.7.9-1.9 1.9C2 9 2 12 2 12s0 3 .4 4.8c.2 1 .9 1.7 1.9 1.9C6 19 12 19 12 19s6 0 7.7-.3c1-.2 1.7-.9 1.9-1.9.4-1.8.4-4.8.4-4.8s0-3-.4-4.8ZM10 15V9l5.2 3-5.2 3Z" /></svg>}
+                  </span>
+                  <span data-i18n data-en={item.label} data-sw={item.labelSw}>{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
 
-    <div class="mt-12 flex flex-col gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
-      <p
-        class="text-xs leading-relaxed text-white/50"
-        data-i18n
-        data-en="Built for community groups, churches, VICOBA, chamas, NGOs and schools."
-        data-sw="Imejengwa kwa vikundi vya jamii, makanisa, VICOBA, chamas, mashirika yasiyo ya faida na shule."
-      >Built for community groups, churches, VICOBA, chamas, NGOs and schools.</p>
-      <div class="flex items-center gap-2">
-        <a
-          href="https://www.instagram.com/pesajamaa/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-btn border border-white/15 text-white/70 transition-colors hover:border-accent hover:text-accent"
-          aria-label={uiText.instagram.en}
-          data-i18n-aria
-          data-aria-en={uiText.instagram.en}
-          data-aria-sw={uiText.instagram.sw}
-        >
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
-        </a>
-        <a
-          href="https://www.youtube.com/@pesajamaatanzania"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-btn border border-white/15 text-white/70 transition-colors hover:border-accent hover:text-accent"
-          aria-label={uiText.youtube.en}
-          data-i18n-aria
-          data-aria-en={uiText.youtube.en}
-          data-aria-sw={uiText.youtube.sw}
-        >
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2c-.2-1-.9-1.7-1.9-1.9C18 5 12 5 12 5s-6 0-7.7.3c-1 .2-1.7.9-1.9 1.9C2 9 2 12 2 12s0 3 .4 4.8c.2 1 .9 1.7 1.9 1.9C6 19 12 19 12 19s6 0 7.7-.3c1-.2 1.7-.9 1.9-1.9.4-1.8.4-4.8.4-4.8s0-3-.4-4.8ZM10 15V9l5.2 3-5.2 3Z" /></svg>
-        </a>
+    <div class="footer-trust">
+      <div class="footer-trust-copy">
+        <p class="footer-trust-eyebrow" data-i18n data-en="Trust & accountability" data-sw="Uaminifu na uwajibikaji">Trust & accountability</p>
+        <p
+          class="footer-trust-text"
+          data-i18n
+          data-en="Helping communities manage contributions, fundraising, savings and financial records with greater transparency and accountability."
+          data-sw="Kusaidia jamii kusimamia michango, uchangishaji, akiba na kumbukumbu za kifedha kwa uwazi na uwajibikaji zaidi."
+        >Helping communities manage contributions, fundraising, savings and financial records with greater transparency and accountability.</p>
+      </div>
+      <div class="footer-trust-items">
+        {trustItems.map((item) => (
+          <div class="footer-trust-item">
+            <span class="footer-trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={item.icon} />
+            </span>
+            <span class="footer-trust-label" data-i18n data-en={item.en} data-sw={item.sw}>{item.en}</span>
+          </div>
+        ))}
       </div>
     </div>
   </div>
 
-  <div class="border-t border-white/10">
-    <div class="container-px flex flex-col gap-4 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
-      <p>© {year} PesaJamaa.</p>
-      <ul class="flex flex-wrap gap-x-5 gap-y-2">
-        {
-          legalLinks.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                class="transition-colors hover:text-white"
-                data-i18n
-                data-en={link.label}
-                data-sw={link.labelSw}
-              >{link.label}</a>
-            </li>
-          ))
-        }
+  <div class="footer-bottom">
+    <div class="container-px footer-bottom-inner">
+      <p class="footer-copy">&copy; {year} PesaJamaa. <span data-i18n data-en="All rights reserved." data-sw="Haki zote zimehifadhiwa.">All rights reserved.</span></p>
+      <ul class="footer-legal">
+        {legalLinks.map((link) => (
+          <li><a href={link.href} class="footer-bottom-link" data-i18n data-en={link.label} data-sw={link.labelSw}>{link.label}</a></li>
+        ))}
       </ul>
+      <div class="footer-lang">
+        <LanguageSelector className="footer-language-selector" />
+      </div>
     </div>
   </div>
+
+  <button type="button" class="back-to-top" data-back-to-top aria-label="Back to top" data-i18n-aria data-aria-en="Back to top" data-aria-sw="Rudi juu">
+    <svg class="back-to-top-progress" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="back-to-top-track" cx="22" cy="22" r="19" />
+      <circle class="back-to-top-ring" cx="22" cy="22" r="19" />
+    </svg>
+    <svg class="back-to-top-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0-5 5m5-5 5 5" />
+    </svg>
+  </button>
 </footer>

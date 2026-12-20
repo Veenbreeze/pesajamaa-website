@@ -16,6 +16,12 @@ const { className = '' } = Astro.props;
   data-aria-en={uiText.language.en}
   data-aria-sw={uiText.language.sw}
 >
+  <span class="language-selector-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+    </svg>
+  </span>
   <button
     type="button"
     data-lang-select="en"
@@ -23,8 +29,9 @@ const { className = '' } = Astro.props;
     aria-pressed="true"
     class="language-option"
   >
-    <span>{uiText.english.en}</span>
+    <span class="language-code">EN</span>
   </button>
+  <span class="language-divider" aria-hidden="true"></span>
   <button
     type="button"
     data-lang-select="sw"
@@ -42,6 +49,6 @@ const { className = '' } = Astro.props;
       data-alt-en={uiText.flagAlt.en}
       data-alt-sw={uiText.flagAlt.sw}
     />
-    <span>{uiText.kiswahili.en}</span>
+    <span class="language-code">SW</span>
   </button>
 </div>

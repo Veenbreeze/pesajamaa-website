@@ -38,10 +38,18 @@ const organizationSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
       try {
-        const saved = localStorage.getItem('pesaJamaaLanguage');
-        document.documentElement.lang = saved === 'sw' ? 'sw' : 'en';
+        const savedLang = localStorage.getItem('pesaJamaaLanguage');
+        document.documentElement.lang = savedLang === 'sw' ? 'sw' : 'en';
       } catch {
         document.documentElement.lang = 'en';
+      }
+      try {
+        const savedTheme = localStorage.getItem('pesaJamaaTheme');
+        const theme = savedTheme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch {
+        document.documentElement.setAttribute('data-theme', 'light');
       }
     </script>
     <title>{brandTitle}</title>

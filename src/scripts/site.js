@@ -1,4 +1,5 @@
 const storageKey = 'pesaJamaaLanguage';
+const themeStorageKey = 'pesaJamaaTheme';
 const brandTitle = 'PesaJamaa';
 
 const getStoredLanguage = () => {
@@ -13,6 +14,23 @@ const getStoredLanguage = () => {
 const storeLanguage = (language) => {
   try {
     localStorage.setItem(storageKey, language);
+  } catch {
+    return;
+  }
+};
+
+const getStoredTheme = () => {
+  try {
+    const saved = localStorage.getItem(themeStorageKey);
+    return saved === 'dark' || saved === 'light' ? saved : 'light';
+  } catch {
+    return 'light';
+  }
+};
+
+const storeTheme = (theme) => {
+  try {
+    localStorage.setItem(themeStorageKey, theme);
   } catch {
     return;
   }
@@ -45,6 +63,22 @@ const setMenuToggleAria = (expanded) => {
   const key = expanded ? 'close' : 'open';
   const value = toggle.getAttribute(`data-aria-${key}-${isSwahili() ? 'sw' : 'en'}`);
   if (value !== null) toggle.setAttribute('aria-label', value);
+};
+
+const applyTheme = (theme) => {
+  const safeTheme = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', safeTheme);
+  document.documentElement.style.colorScheme = safeTheme;
+  document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+    const pressed = safeTheme === 'dark';
+    button.setAttribute('aria-pressed', String(pressed));
+    button.setAttribute('data-theme-state', safeTheme);
+    const label = button.getAttribute(`data-theme-${safeTheme === 'dark' ? 'dark' : 'light'}-${isSwahili() ? 'sw' : 'en'}`);
+    if (label) button.setAttribute('aria-label', label);
+    const text = button.getAttribute(`data-theme-text-${safeTheme === 'dark' ? 'dark' : 'light'}-${isSwahili() ? 'sw' : 'en'}`);
+    const textNode = button.querySelector('[data-theme-text]');
+    if (textNode && text) textNode.textContent = text;
+  });
 };
 
 const applyLanguage = (language) => {
@@ -88,6 +122,19 @@ const applyLanguage = (language) => {
   if (menuToggle) {
     setMenuToggleAria(menuToggle.getAttribute('aria-expanded') === 'true');
   }
+
+  applyTheme(document.documentElement.getAttribute('data-theme') || getStoredTheme());
+};
+
+const initTheme = () => {
+  applyTheme(getStoredTheme());
+  document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const next = (document.documentElement.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+      applyTheme(next);
+      storeTheme(next);
+    });
+  });
 };
 
 const initLanguage = () => {
@@ -166,166 +213,123 @@ const initDropdowns = () => {
 const initHeaderScroll = () => {
   const header = document.getElementById('site-header');
   if (!header) return;
-
-  const update = () => header.setAttribute('data-scrolled', String(window.scrollY > 12));
+  let ticking = false;
+  const update = () => {
+    header.setAttribute('data-scrolled', String(window.scrollY > 24));
+    ticking = false;
+  };
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  };
   update();
-  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
 };
 
 const getSeasonState = (date) => {
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
-
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Dar_es_Salaam',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(date);
+  const get = (type) => Number(parts.find((p) => p.type === type)?.value || 0);
+  const year = get('year');
+  const month = get('month');
+  const day = get('day');
   if (month === 12 && day >= 19 && day <= 26 && year === 2026) return 'christmas';
   if (month === 12 && day >= 27 && day <= 30 && year === 2026) return 'transition';
   if ((month === 12 && day === 31 && year === 2026) || (month === 1 && day >= 1 && day <= 7 && year === 2027)) return 'newyear';
   return '';
 };
 
-const startFireworks = (canvas) => {
-  if (!canvas) return () => {};
-  const context = canvas.getContext('2d');
-  if (!context) return () => {};
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const particles = [];
-  let frame = 0;
-  let lastBurst = 0;
-  let running = true;
-  let width = 0;
-  let height = 0;
-
-  const resize = () => {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    canvas.width = Math.max(1, Math.floor(width * ratio));
-    canvas.height = Math.max(1, Math.floor(height * ratio));
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-  };
-
-  const burst = () => {
-    const x = width * (0.25 + Math.random() * 0.5);
-    const y = height * (0.16 + Math.random() * 0.24);
-    const color = ['#d6a84b', '#ffe7a3', '#93cbc6'][Math.floor(Math.random() * 3)];
-    for (let index = 0; index < 24; index += 1) {
-      const angle = (Math.PI * 2 * index) / 24;
-      const speed = 0.8 + Math.random() * 1.8;
-      particles.push({
-        x,
-        y,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        life: 1,
-        color,
-      });
-    }
-  };
-
-  const draw = (timestamp) => {
-    if (!running) return;
-    frame = window.requestAnimationFrame(draw);
-    context.clearRect(0, 0, width, height);
-
-    if (!reduceMotion && timestamp - lastBurst > 5200 && particles.length === 0) {
-      burst();
-      lastBurst = timestamp;
-    }
-
-    for (let index = particles.length - 1; index >= 0; index -= 1) {
-      const particle = particles[index];
-      particle.x += particle.vx;
-      particle.y += particle.vy;
-      particle.vy += 0.025;
-      particle.life -= 0.012;
-      if (particle.life <= 0) {
-        particles.splice(index, 1);
-        continue;
-      }
-      context.globalAlpha = particle.life;
-      context.fillStyle = particle.color;
-      context.beginPath();
-      context.arc(particle.x, particle.y, 1.6, 0, Math.PI * 2);
-      context.fill();
-    }
-    context.globalAlpha = 1;
-  };
-
-  resize();
-  burst();
-  frame = window.requestAnimationFrame(draw);
-  window.addEventListener('resize', resize);
-
-  return () => {
-    running = false;
-    window.cancelAnimationFrame(frame);
-    window.removeEventListener('resize', resize);
-    context.clearRect(0, 0, width, height);
-  };
-};
-
 const initSeasonalHero = () => {
-  const hero = document.getElementById('seasonal-hero');
+  const hero = document.getElementById('home-hero');
   if (!hero) return;
-
   const state = getSeasonState(new Date());
-  if (!state) {
-    hero.remove();
-    return;
-  }
-
-  document.documentElement.setAttribute('data-season-state', state);
-  hero.hidden = false;
-  hero.setAttribute('data-state', state);
-
-  const stopFireworks = state === 'newyear' ? startFireworks(hero.querySelector('.seasonal-fireworks')) : () => {};
-  window.addEventListener('pagehide', stopFireworks, { once: true });
+  hero.setAttribute('data-hero-season', state || 'default');
 };
 
 const initQuestionPopup = () => {
   const popup = document.querySelector('[data-question-popup]');
   if (!popup) return;
 
-  let shown = false;
+  const state = getSeasonState(new Date());
+  const seasonal = Boolean(state);
+  popup.setAttribute('data-seasonal', String(seasonal));
+
+  const seasonalLabel = popup.querySelector('[data-popup-seasonal-label]');
+  const seasonalCopy = popup.querySelector('[data-popup-seasonal-copy]');
+  const defaultCopy = popup.querySelector('[data-popup-default-copy]');
+  if (seasonalLabel) seasonalLabel.classList.toggle('hidden', !seasonal);
+  if (seasonalCopy) seasonalCopy.classList.toggle('hidden', !seasonal);
+  if (defaultCopy) defaultCopy.classList.toggle('hidden', seasonal);
+
+  if (!seasonal) {
+    popup.classList.add('hidden');
+    return;
+  }
+
+  const key = `pesaJamaaSeasonalPopupDismissed2026-${state}`;
   let dismissed = false;
+  try { dismissed = sessionStorage.getItem(key) === '1'; } catch {}
+  if (dismissed) return;
 
-  const threshold = () => {
-    const scrollable = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-    return scrollable * 0.35;
-  };
-
+  let shown = false;
   const dismiss = () => {
     dismissed = true;
     popup.classList.add('hidden');
     popup.removeAttribute('data-shown');
+    try { sessionStorage.setItem(key, '1'); } catch {}
   };
 
-  const update = () => {
+  const reveal = () => {
     if (dismissed || shown) return;
-    if (window.scrollY >= threshold()) {
-      shown = true;
-      popup.classList.remove('hidden');
-      popup.setAttribute('data-shown', 'true');
-    }
+    shown = true;
+    popup.classList.remove('hidden');
+    popup.setAttribute('data-shown', 'true');
   };
 
   popup.querySelectorAll('[data-popup-close]').forEach((button) => {
     button.addEventListener('click', dismiss);
   });
 
+  window.setTimeout(() => { if (!dismissed) reveal(); }, 1800);
+};
+
+const initBackToTop = () => {
+  const btn = document.querySelector('[data-back-to-top]');
+  if (!btn) return;
+  const ring = btn.querySelector('.back-to-top-ring');
+  const circumference = 119.4;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const update = () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    const progress = Math.min(scrollTop / max, 1);
+    if (ring) ring.style.strokeDashoffset = String(circumference * (1 - progress));
+    btn.classList.toggle('is-visible', scrollTop > 320);
+  };
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update, { passive: true });
   update();
 };
 
 const init = () => {
+  initTheme();
   initLanguage();
   initHeaderScroll();
   initMenu();
   initDropdowns();
   initSeasonalHero();
   initQuestionPopup();
+  initBackToTop();
 };
 
 if (document.readyState === 'loading') {

@@ -60,18 +60,6 @@ export const uiText = {
     en: 'Aggregated figures only. No member or transaction details are shown.',
     sw: 'Takwimu za jumla tu. Hakuna maelezo ya wanachama au shughuli za fedha zinazonyeshwa.',
   },
-  festiveEdition: { en: 'PESAJAMAA FESTIVE EDITION 2026-2027', sw: 'TOLEO LA SHANGRIA LA PESAJAMAA 2026-2027' },
-  festiveHeading: { en: 'Merry Christmas & Happy New Year!', sw: 'Krismasi Njema na Mwaka Mpya Ulie!' },
-  festiveSubheading: {
-    en: 'Celebrating Togetherness. Building Stronger Communities.',
-    sw: 'Kusherehekea Umoja. Kujenga Jamii Zenye Nguvu.',
-  },
-  festiveDescription: {
-    en: 'As we celebrate this festive season, PesaJamaa wishes you joy, unity, prosperity and stronger financial communities. Thank you for being part of our journey.',
-    sw: 'Tunaposherehekea msimu huu wa shangria, PesaJamaa inakutakia furaha, umoja, ustawi na jamii zenye nguvu za kifedha. Asante kwa kuwa sehemu ya safari yetu.',
-  },
-  festiveChristmas: { en: 'Christmas 2026', sw: 'Krismasi 2026' },
-  festiveWelcome: { en: 'Welcome 2027', sw: 'Karibu 2027' },
   toggleMenu: (labelEn: string, labelSw: string): LocalizedText => ({
     en: `Toggle ${labelEn} menu`,
     sw: `Fungua au funga menyu ya ${labelSw}`,

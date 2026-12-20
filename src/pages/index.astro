@@ -219,8 +219,15 @@ const faqs = [
   description="Record pledges, manage donors, send SMS follow-ups and review collection reports in one web portal, with an Android companion app."
   descriptionSw="Rekodi ahadi, wafadhili, ufuatiliaji wa SMS na ripoti za makusanyo kwenye portal moja ya wavuti, pamoja na programu ya Android inayosaidia."
 >
-  <section class="seasonal-hero relative isolate overflow-hidden border-b border-white/10" id="seasonal-hero" data-seasonal-hero hidden>
-    <div class="absolute inset-0 -z-20" aria-hidden="true">
+  <section class="relative isolate overflow-hidden border-b border-line bg-surface" id="home-hero" data-hero-season="default">
+    <div class="absolute inset-0 -z-10" aria-hidden="true">
+      <img
+        src="/images/istockphoto-1497953657-1024x1024.jpg"
+        alt=""
+        class="hero-default-image h-full w-full object-cover object-center saturate-[1.06] sm:object-[65%_center]"
+        fetchpriority="high"
+        decoding="async"
+      />
       <picture>
         <source media="(max-width: 640px)" srcset="/images/hero-christmas-2026-mobile.avif" type="image/avif" />
         <source media="(max-width: 640px)" srcset="/images/hero-christmas-2026-mobile.webp" type="image/webp" />
@@ -228,75 +235,25 @@ const faqs = [
         <img
           src="/images/hero-christmas-2026.webp"
           alt=""
-          class="seasonal-hero-image h-full w-full object-cover"
+          class="hero-seasonal-image h-full w-full object-cover object-center"
           loading="lazy"
           decoding="async"
         />
       </picture>
-    </div>
-    <div class="seasonal-overlay absolute inset-0 -z-10" aria-hidden="true"></div>
-    <div class="seasonal-lights absolute inset-0 -z-10" aria-hidden="true">
-      <span style="--x:7%;--y:16%;--delay:0s;--color:#d6a84b;"></span>
-      <span style="--x:16%;--y:30%;--delay:.9s;--color:#ffe7a3;"></span>
-      <span style="--x:26%;--y:12%;--delay:1.7s;--color:#93cbc6;"></span>
-      <span style="--x:38%;--y:25%;--delay:2.4s;--color:#d6a84b;"></span>
-      <span style="--x:51%;--y:14%;--delay:.4s;--color:#ffe7a3;"></span>
-      <span style="--x:63%;--y:29%;--delay:1.2s;--color:#d6a84b;"></span>
-      <span style="--x:75%;--y:18%;--delay:2s;--color:#93cbc6;"></span>
-      <span style="--x:88%;--y:31%;--delay:2.8s;--color:#ffe7a3;"></span>
-      <span style="--x:94%;--y:11%;--delay:1.5s;--color:#d6a84b;"></span>
-    </div>
-    <div class="seasonal-gold absolute inset-0 -z-10" aria-hidden="true">
-      <span style="--x:11%;--size:3px;--dur:9s;--delay:-2s;"></span>
-      <span style="--x:23%;--size:2px;--dur:11s;--delay:-6s;"></span>
-      <span style="--x:35%;--size:4px;--dur:8s;--delay:-4s;"></span>
-      <span style="--x:48%;--size:2px;--dur:12s;--delay:-9s;"></span>
-      <span style="--x:61%;--size:3px;--dur:10s;--delay:-3s;"></span>
-      <span style="--x:74%;--size:4px;--dur:13s;--delay:-7s;"></span>
-      <span style="--x:86%;--size:2px;--dur:9.5s;--delay:-5s;"></span>
-    </div>
-    <div class="seasonal-snow absolute inset-0 -z-10" aria-hidden="true">
-      <span style="--x:4%;--size:5px;--dur:11s;--delay:-2s;--drift:18px;--opacity:.75;"></span>
-      <span style="--x:11%;--size:3px;--dur:9s;--delay:-7s;--drift:-14px;--opacity:.55;"></span>
-      <span style="--x:18%;--size:6px;--dur:13s;--delay:-5s;--drift:22px;--opacity:.7;"></span>
-      <span style="--x:25%;--size:2px;--dur:8s;--delay:-3s;--drift:-10px;--opacity:.45;"></span>
-      <span style="--x:33%;--size:4px;--dur:10s;--delay:-9s;--drift:16px;--opacity:.6;"></span>
-      <span style="--x:41%;--size:7px;--dur:14s;--delay:-4s;--drift:-20px;--opacity:.65;"></span>
-      <span style="--x:49%;--size:3px;--dur:9.5s;--delay:-6s;--drift:12px;--opacity:.5;"></span>
-      <span style="--x:57%;--size:5px;--dur:12s;--delay:-1s;--drift:-18px;--opacity:.72;"></span>
-      <span style="--x:65%;--size:2px;--dur:7.5s;--delay:-8s;--drift:10px;--opacity:.42;"></span>
-      <span style="--x:73%;--size:6px;--dur:13.5s;--delay:-10s;--drift:20px;--opacity:.68;"></span>
-      <span style="--x:81%;--size:3px;--dur:8.5s;--delay:-2.5s;--drift:-12px;--opacity:.52;"></span>
-      <span style="--x:89%;--size:5px;--dur:11.5s;--delay:-6.5s;--drift:15px;--opacity:.7;"></span>
-      <span style="--x:95%;--size:4px;--dur:10.5s;--delay:-3.5s;--drift:-16px;--opacity:.58;"></span>
-    </div>
-    <canvas class="seasonal-fireworks absolute inset-0 -z-10" aria-hidden="true"></canvas>
-    <div class="container-px flex min-h-[430px] items-center justify-center py-20 text-center sm:min-h-[500px] sm:py-24">
-      <div class="mx-auto max-w-3xl">
-        <span class="seasonal-eyebrow" data-i18n data-en={uiText.festiveEdition.en} data-sw={uiText.festiveEdition.sw}>{uiText.festiveEdition.en}</span>
-        <h2 class="seasonal-title" data-i18n data-en={uiText.festiveHeading.en} data-sw={uiText.festiveHeading.sw}>{uiText.festiveHeading.en}</h2>
-        <p class="seasonal-subtitle" data-i18n data-en={uiText.festiveSubheading.en} data-sw={uiText.festiveSubheading.sw}>{uiText.festiveSubheading.en}</p>
-        <p class="seasonal-description" data-i18n data-en={uiText.festiveDescription.en} data-sw={uiText.festiveDescription.sw}>{uiText.festiveDescription.en}</p>
-        <div class="seasonal-tags">
-          <span data-i18n data-en={uiText.festiveChristmas.en} data-sw={uiText.festiveChristmas.sw}>{uiText.festiveChristmas.en}</span>
-          <span aria-hidden="true">|</span>
-          <span data-i18n data-en={uiText.festiveWelcome.en} data-sw={uiText.festiveWelcome.sw}>{uiText.festiveWelcome.en}</span>
-        </div>
+      <div class="absolute inset-0 bg-gradient-to-b from-white/92 via-white/84 to-white/58 sm:bg-gradient-to-r sm:from-white/94 sm:via-white/76 sm:to-white/20 lg:via-white/62 lg:to-white/10"></div>
+      <div class="absolute inset-0" style="background: radial-gradient(circle at 18% 34%, rgba(255, 255, 255, 0.88), transparent 38%), radial-gradient(circle at 82% 20%, rgba(147, 203, 198, 0.22), transparent 42%), linear-gradient(90deg, rgba(255, 255, 255, 0.18), transparent 42%, rgba(31, 45, 58, 0.10));"></div>
+      <div class="hero-snow" aria-hidden="true">
+        <span style="--x:6%;--size:4px;--dur:11s;--delay:-2s;--drift:16px;--opacity:.7;"></span>
+        <span style="--x:14%;--size:2px;--dur:8s;--delay:-6s;--drift:-10px;--opacity:.45;"></span>
+        <span style="--x:24%;--size:5px;--dur:13s;--delay:-4s;--drift:20px;--opacity:.68;"></span>
+        <span style="--x:34%;--size:3px;--dur:9s;--delay:-8s;--drift:-14px;--opacity:.52;"></span>
+        <span style="--x:44%;--size:6px;--dur:14s;--delay:-3s;--drift:18px;--opacity:.62;"></span>
+        <span style="--x:54%;--size:2px;--dur:7.5s;--delay:-5s;--drift:-9px;--opacity:.4;"></span>
+        <span style="--x:64%;--size:4px;--dur:10.5s;--delay:-7s;--drift:14px;--opacity:.58;"></span>
+        <span style="--x:74%;--size:5px;--dur:12.5s;--delay:-1s;--drift:-16px;--opacity:.66;"></span>
+        <span style="--x:84%;--size:3px;--dur:9.5s;--delay:-9s;--drift:12px;--opacity:.5;"></span>
+        <span style="--x:94%;--size:6px;--dur:15s;--delay:-6s;--drift:-20px;--opacity:.6;"></span>
       </div>
-    </div>
-  </section>
-
-  <section class="relative isolate overflow-hidden border-b border-line bg-surface" id="home-hero">
-    <div class="absolute inset-0 -z-10" aria-hidden="true">
-      <img
-        src="/images/istockphoto-1497953657-1024x1024.jpg"
-        alt=""
-        class="h-full w-full object-cover object-center saturate-[1.06] sm:object-[65%_center]"
-        fetchpriority="high"
-        decoding="async"
-      />
-      <div class="absolute inset-0 bg-gradient-to-b from-white/95 via-white/88 to-white/60 sm:bg-gradient-to-r sm:from-white/95 sm:via-white/78 sm:to-white/22 lg:via-white/64 lg:to-white/8"></div>
-      <div class="absolute inset-0" style="background: radial-gradient(circle at 18% 34%, rgba(255, 255, 255, 0.92), transparent 38%), radial-gradient(circle at 82% 20%, rgba(147, 203, 198, 0.38), transparent 42%), linear-gradient(90deg, rgba(255, 255, 255, 0.2), transparent 42%, rgba(31, 45, 58, 0.1));"></div>
     </div>
     <div class="container-px grid items-center gap-8 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-12">
       <div class="max-w-xl">
@@ -341,8 +298,8 @@ const faqs = [
         </div>
       </div>
 
-      <div class="relative min-w-0 z-[1]">
-        <div class="panel overflow-hidden bg-white/95 p-4 shadow-card backdrop-blur-sm sm:p-5 transition-shadow duration-500">
+      <div class="relative min-w-0">
+        <div class="panel overflow-hidden bg-white/95 p-4 shadow-card backdrop-blur-sm sm:p-5">
           <div class="flex items-center justify-between border-b border-line pb-3">
             <div class="flex items-center gap-1.5" aria-hidden="true">
               <span class="h-2 w-2 rounded-full bg-line"></span>
@@ -456,19 +413,25 @@ const faqs = [
     </div>
   </section>
 
-  <section id="features" class="section">
-    <div class="container-px">
-      <SectionTitle
-        eyebrow="Modules"
-        eyebrowEn="Modules"
-        eyebrowSw="Moduli"
-        title="Our Community Finance Modules"
-        titleEn="Our Community Finance Modules"
-        titleSw="Moduli Zetu za Fedha za Jamii"
-        subtitle="The original module categories are preserved. Labels show what is available in the portal today, what is a use case, and what remains on the roadmap."
-        subtitleEn="The original module categories are preserved. Labels show what is available in the portal today, what is a use case, and what remains on the roadmap."
-        subtitleSw="Makundi ya awali ya moduli yamehifadhiwa. Lebo zinaonyesha kilichopo kwenye portal leo, matumizi yanayofaa, na kilichobaki kwenye maendeleo."
-      />
+  <section id="features" class="section-body-tinted">
+    <div class="section-band">
+      <div class="container-px relative py-12 sm:py-14">
+        <SectionTitle
+          eyebrow="Modules"
+          eyebrowEn="Modules"
+          eyebrowSw="Moduli"
+          title="Our Community Finance Modules"
+          titleEn="Our Community Finance Modules"
+          titleSw="Moduli Zetu za Fedha za Jamii"
+          subtitle="The original module categories are preserved. Labels show what is available in the portal today, what is a use case, and what remains on the roadmap."
+          subtitleEn="The original module categories are preserved. Labels show what is available in the portal today, what is a use case, and what remains on the roadmap."
+          subtitleSw="Makundi ya awali ya moduli yamehifadhiwa. Lebo zinaonyesha kilichopo kwenye portal leo, matumizi yanayofaa, na kilichobaki kwenye maendeleo."
+          tone="band"
+        />
+      </div>
+      <div class="section-wave" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none" fill="currentColor"><path d="M0,0 L0,46 C140,62 280,74 420,68 C600,60 720,22 880,20 C1040,18 1180,56 1320,66 C1360,70 1400,68 1440,62 L1440,80 L0,80 Z"></path></svg></div>
+    </div>
+    <div class="container-px section">
       <div
         class="modules-marquee mt-10"
         tabindex="0"
@@ -521,19 +484,25 @@ const faqs = [
     </div>
   </section>
 
-  <section id="how-it-works" class="section border-y border-line bg-surface">
-    <div class="container-px">
-      <SectionTitle
-        eyebrow="A clear workflow"
-        eyebrowEn="A clear workflow"
-        eyebrowSw="Mtiririko wazi"
-        title="From pledge to report in four steps"
-        titleEn="From pledge to report in four steps"
-        titleSw="Kutoka ahadi hadi ripoti kwa hatua nne"
-        subtitle="Simple enough for a small group, structured enough for a growing organisation."
-        subtitleEn="Simple enough for a small group, structured enough for a growing organisation."
-        subtitleSw="Rahisi kwa kikundi kidogo, iliyopangwa vizuri kwa shirika linalokua."
-      />
+  <section id="how-it-works" class="section-body-tinted border-y border-line">
+    <div class="section-band">
+      <div class="container-px relative py-12 sm:py-14">
+        <SectionTitle
+          eyebrow="A clear workflow"
+          eyebrowEn="A clear workflow"
+          eyebrowSw="Mtiririko wazi"
+          title="From pledge to report in four steps"
+          titleEn="From pledge to report in four steps"
+          titleSw="Kutoka ahadi hadi ripoti kwa hatua nne"
+          subtitle="Simple enough for a small group, structured enough for a growing organisation."
+          subtitleEn="Simple enough for a small group, structured enough for a growing organisation."
+          subtitleSw="Rahisi kwa kikundi kidogo, iliyopangwa vizuri kwa shirika linalokua."
+          tone="band"
+        />
+      </div>
+      <div class="section-wave" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none" fill="currentColor"><path d="M0,0 L0,46 C140,62 280,74 420,68 C600,60 720,22 880,20 C1040,18 1180,56 1320,66 C1360,70 1400,68 1440,62 L1440,80 L0,80 Z"></path></svg></div>
+    </div>
+    <div class="container-px section">
       <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, index) => (
           <article class="card p-6">
