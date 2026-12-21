@@ -21,17 +21,365 @@ const widgetUrl = normalizeUrl(rawWidgetUrl);
 const apiBaseUrl = normalizeUrl(rawBase);
 const apiBase = apiBaseUrl ? new URL(apiBaseUrl).origin : null;
 const keyIsValid = /^pk_[A-Za-z0-9_-]{8,}$/.test(apiKey);
-const isConfigured = Boolean(keyIsValid && apiBase && widgetUrl);
+const qaribuConfigured = Boolean(keyIsValid && apiBase && widgetUrl);
+const tawkUrl = 'https://embed.tawk.to/6b292dd429c82e44544cdbfd/1kacdm1va';
 ---
 
-{
-  isConfigured && (
-    <script
-      is:inline
-      src={widgetUrl}
-      data-api-key={apiKey}
-      data-api-base={apiBase}
-      async
-    ></script>
-  )
-}
+<div
+  class="support-widget fixed bottom-[4.6rem] right-4 z-[65] flex flex-col items-end gap-3 sm:bottom-5 sm:right-5"
+  data-support-widget
+  data-qaribu-configured={String(qaribuConfigured)}
+  data-qaribu-url={widgetUrl ?? ''}
+  data-qaribu-key={apiKey}
+  data-qaribu-base={apiBase ?? ''}
+  data-tawk-url={tawkUrl}
+>
+  <div
+    id="support-options"
+    data-support-options
+    class="support-options w-[min(19rem,calc(100vw-2rem))] rounded-2xl border border-[#d6a84b]/35 bg-white/98 p-2 shadow-[0_20px_52px_rgba(22,35,46,0.2)] backdrop-blur-sm"
+    role="menu"
+    hidden
+    aria-label="Customer support options"
+    data-aria-en="Customer support options"
+    data-aria-sw="Chaguo za msaada kwa wateja"
+    data-i18n-aria
+  >
+    <p
+      class="px-3 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#8a5a10]"
+      data-i18n
+      data-en="How can we help?"
+      data-sw="Tunaweza kukusaidia vipi?"
+    >How can we help?</p>
+
+    {qaribuConfigured && (
+      <button
+        type="button"
+        data-support-choice="qaribu"
+        role="menuitem"
+        class="support-option group flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors hover:bg-[#f4f7fa]"
+        aria-label="Open QaribuBot assistant"
+        data-aria-en="Open QaribuBot assistant"
+        data-aria-sw="Fungua msaidizi wa QaribuBot"
+        data-i18n-aria
+      >
+        <span class="support-option-icon grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#eef4f8] text-[#30425f]">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="4.75" y="8.25" width="14.5" height="11.5" rx="3.5" />
+            <circle cx="9.35" cy="13.4" r="1.15" fill="currentColor" stroke="none" />
+            <circle cx="14.65" cy="13.4" r="1.15" fill="currentColor" stroke="none" />
+            <path d="M12 8.25V5.6M4.75 13.6H3.15M20.85 13.6h-1.6" stroke-linecap="round" />
+            <path d="M9.6 16.85h4.8" stroke-linecap="round" />
+            <circle cx="12" cy="4.35" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span
+            class="block text-sm font-bold text-[#16232e]"
+            data-i18n
+            data-en="QaribuBot assistant"
+            data-sw="Msaidizi wa QaribuBot"
+          >QaribuBot assistant</span>
+          <span
+            class="mt-0.5 block text-xs leading-snug text-[#5d6b78]"
+            data-i18n
+            data-en="Instant answers about PesaJamaa"
+            data-sw="Majibu ya haraka kuhusu PesaJamaa"
+          >Instant answers about PesaJamaa</span>
+        </span>
+        <svg class="h-4 w-4 shrink-0 text-[#8a5a10]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="m9 6 6 6-6 6" /></svg>
+      </button>
+    )}
+
+    <button
+      type="button"
+      data-support-choice="tawk"
+      role="menuitem"
+      class="support-option group flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors hover:bg-[#f4f7fa]"
+      aria-label="Open live support chat"
+      data-aria-en="Open live support chat"
+      data-aria-sw="Fungua mazungumzo ya msaada wa moja kwa moja"
+      data-i18n-aria
+    >
+      <span class="support-option-icon grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#fff8e8] text-[#8a5a10]">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 13v-1a8 8 0 0 1 16 0v1" stroke-linecap="round" />
+          <rect x="3" y="12.5" width="4" height="6" rx="1.6" />
+          <rect x="17" y="12.5" width="4" height="6" rx="1.6" />
+          <path d="M19 18.5c0 1.4-1.2 2.5-2.7 2.5H13" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="min-w-0 flex-1">
+        <span
+          class="block text-sm font-bold text-[#16232e]"
+          data-i18n
+          data-en="Live support"
+          data-sw="Msaada wa moja kwa moja"
+        >Live support</span>
+        <span
+          class="mt-0.5 block text-xs leading-snug text-[#5d6b78]"
+          data-i18n
+          data-en="Chat with our support team"
+          data-sw="Zungumza na timu yetu ya msaada"
+        >Chat with our support team</span>
+      </span>
+      <svg class="h-4 w-4 shrink-0 text-[#8a5a10]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="m9 6 6 6-6 6" /></svg>
+    </button>
+  </div>
+
+  <button
+    type="button"
+    data-support-toggle
+    aria-expanded="false"
+    aria-controls="support-options"
+    aria-label="Open customer support options"
+    data-aria-open-en="Open customer support options"
+    data-aria-open-sw="Fungua chaguo za msaada kwa wateja"
+    data-aria-close-en="Close customer support options"
+    data-aria-close-sw="Funga chaguo za msaada kwa wateja"
+    class="support-toggle inline-flex h-[3.35rem] items-center gap-2 rounded-full bg-[#30425f] px-4 text-white shadow-[0_14px_34px_rgba(22,35,46,0.26)] transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#d6a84b] focus-visible:ring-offset-2"
+  >
+    <span class="relative grid h-7 w-7 place-items-center">
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+        <path d="M20 11.6a7.7 7.7 0 0 1-8.1 7.7 8.8 8.8 0 0 1-3-.5L4 20l1.2-4.1a7.4 7.4 0 0 1-1.1-4.3A7.7 7.7 0 0 1 11.9 4a7.7 7.7 0 0 1 8.1 7.6Z" stroke-linejoin="round" />
+        <circle cx="8.7" cy="11.7" r="0.9" fill="currentColor" stroke="none" />
+        <circle cx="12" cy="11.7" r="0.9" fill="currentColor" stroke="none" />
+        <circle cx="15.3" cy="11.7" r="0.9" fill="currentColor" stroke="none" />
+      </svg>
+      <span class="absolute right-0 top-0 h-2 w-2 rounded-full border-2 border-[#30425f] bg-[#d6a84b]"></span>
+    </span>
+    <span
+      class="hidden text-sm font-semibold sm:inline"
+      data-i18n
+      data-en="Support"
+      data-sw="Msaada"
+    >Support</span>
+  </button>
+</div>
+
+<style>
+  .support-options {
+    color: var(--pj-ink);
+  }
+
+  .support-option:focus-visible {
+    outline: 2px solid #d6a84b;
+    outline-offset: 2px;
+  }
+
+  .support-option[aria-busy='true'] {
+    opacity: 0.72;
+  }
+
+  html[data-theme='dark'] .support-options {
+    background: #18242f !important;
+    border-color: rgba(214, 168, 75, 0.35) !important;
+  }
+
+  html[data-theme='dark'] .support-option:hover {
+    background: #202f3d !important;
+  }
+
+  html[data-theme='dark'] .support-option-icon {
+    background: #243546 !important;
+    color: #eaf2f7 !important;
+  }
+
+  html[data-theme='dark'] .support-option-icon:last-of-type {
+    background: rgba(214, 168, 75, 0.14) !important;
+    color: #e4c274 !important;
+  }
+
+  html[data-theme='dark'] .support-option .text-\[\#16232e\],
+  html[data-theme='dark'] .support-option .text-\[\#5d6b78\] {
+    color: #edf3f7 !important;
+  }
+
+  html[data-theme='dark'] .support-option .text-\[\#8a5a10\] {
+    color: #e4c274 !important;
+  }
+
+  :global(.sunzly-root .sunzly-launcher) {
+    display: none !important;
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-support-widget]');
+    if (!root) return;
+
+    const toggle = root.querySelector('[data-support-toggle]');
+    const menu = root.querySelector('[data-support-options]');
+    const choices = Array.from(root.querySelectorAll('[data-support-choice]'));
+    const qaribuConfigured = root.dataset.qaribuConfigured === 'true';
+    const qaribuUrl = root.dataset.qaribuUrl || '';
+    const qaribuKey = root.dataset.qaribuKey || '';
+    const qaribuBase = root.dataset.qaribuBase || '';
+    const tawkUrl = root.dataset.tawkUrl || '';
+
+    let menuOpen = false;
+    let qaribuLoadStarted = false;
+    let tawkLoadStarted = false;
+    let pendingTawkOpen = false;
+    let tawkStarted = false;
+
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    const updateToggleLabel = () => {
+      const suffix = document.documentElement.lang === 'sw' ? 'sw' : 'en';
+      const label = toggle.getAttribute(`data-aria-${menuOpen ? 'close' : 'open'}-${suffix}`);
+      if (label) toggle.setAttribute('aria-label', label);
+    };
+
+    const setMenu = (open) => {
+      menuOpen = open;
+      menu.hidden = !open;
+      menu.setAttribute('aria-hidden', String(!open));
+      toggle.setAttribute('aria-expanded', String(open));
+      updateToggleLabel();
+    };
+
+    const qaribuLauncher = () => document.querySelector('.sunzly-root .sunzly-launcher');
+    const qaribuPanel = () => document.querySelector('.sunzly-panel');
+
+    const closeQaribu = () => {
+      const launcher = qaribuLauncher();
+      const panel = qaribuPanel();
+      if (launcher && panel && panel.classList.contains('is-open')) launcher.click();
+    };
+
+    const openQaribuPanel = () => {
+      const launcher = qaribuLauncher();
+      const panel = qaribuPanel();
+      if (!launcher || !panel) return false;
+      if (!panel.classList.contains('is-open')) launcher.click();
+      return true;
+    };
+
+    const waitForQaribu = async () => {
+      for (let attempt = 0; attempt < 60; attempt += 1) {
+        if (openQaribuPanel()) return;
+        await sleep(100);
+      }
+    };
+
+    const loadQaribu = () => {
+      if (!qaribuConfigured || !qaribuUrl || qaribuLoadStarted) {
+        waitForQaribu();
+        return;
+      }
+      qaribuLoadStarted = true;
+      const script = document.createElement('script');
+      script.src = qaribuUrl;
+      script.async = true;
+      script.setAttribute('data-api-key', qaribuKey);
+      script.setAttribute('data-api-base', qaribuBase);
+      script.addEventListener('load', waitForQaribu, { once: true });
+      document.body.appendChild(script);
+      waitForQaribu();
+    };
+
+    const revealTawk = () => {
+      const api = window.Tawk_API;
+      if (!api || typeof api.start !== 'function') return;
+      if (!tawkStarted) {
+        api.start({ showWidget: true });
+        tawkStarted = true;
+      } else if (typeof api.showWidget === 'function') {
+        api.showWidget();
+      }
+      if (typeof api.maximize === 'function') {
+        setTimeout(() => api.maximize(), 120);
+      }
+    };
+
+    const waitForTawk = async () => {
+      for (let attempt = 0; attempt < 60; attempt += 1) {
+        const api = window.Tawk_API;
+        if (api && typeof api.start === 'function') {
+          revealTawk();
+          return;
+        }
+        await sleep(100);
+      }
+    };
+
+    const configureTawk = () => {
+      window.Tawk_API = window.Tawk_API || {};
+      const api = window.Tawk_API;
+      api.autoStart = false;
+      api.onBeforeLoad = function () {
+        if (typeof this.hideWidget === 'function') this.hideWidget();
+      };
+      api.onLoad = function () {
+        if (typeof this.hideWidget === 'function') this.hideWidget();
+        if (pendingTawkOpen) revealTawk();
+      };
+      api.onChatMinimized = function () {
+        if (typeof this.hideWidget === 'function') this.hideWidget();
+      };
+      api.onChatHidden = function () {
+        if (typeof this.hideWidget === 'function') this.hideWidget();
+      };
+    };
+
+    const hideTawk = () => {
+      pendingTawkOpen = false;
+      const api = window.Tawk_API;
+      if (api && typeof api.hideWidget === 'function') api.hideWidget();
+    };
+
+    const loadTawk = () => {
+      configureTawk();
+      if (!tawkUrl) return;
+      if (!tawkLoadStarted) {
+        tawkLoadStarted = true;
+        const script = document.createElement('script');
+        script.src = tawkUrl;
+        script.async = true;
+        script.charset = 'UTF-8';
+        script.setAttribute('crossorigin', '*');
+        script.addEventListener('load', waitForTawk, { once: true });
+        document.body.appendChild(script);
+      }
+      waitForTawk();
+    };
+
+    choices.forEach((choice) => {
+      choice.addEventListener('click', () => {
+        const provider = choice.dataset.supportChoice;
+        setMenu(false);
+        if (provider === 'qaribu') {
+          hideTawk();
+          loadQaribu();
+        } else if (provider === 'tawk') {
+          closeQaribu();
+          pendingTawkOpen = true;
+          loadTawk();
+        }
+      });
+    });
+
+    toggle.addEventListener('click', () => setMenu(!menuOpen));
+
+    document.addEventListener('click', (event) => {
+      if (!root.contains(event.target)) setMenu(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuOpen) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+
+    new MutationObserver(updateToggleLabel).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang'],
+    });
+
+    configureTawk();
+    updateToggleLabel();
+  })();
+</script>
